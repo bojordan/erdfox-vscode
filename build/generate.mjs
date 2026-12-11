@@ -20,9 +20,11 @@ const verbose = process.argv.includes('--verbose');
  */
 const variants = [
 	{ id: 'sage', label: 'Erdfox Sage', windowsColor: '#525e54' },
+	{ id: 'sage-cool', label: 'Erdfox Sage Cool', windowsColor: '#525e54', saturation: 0.7, nordPull: 0.3 },
 	{ id: 'sage-muted', label: 'Erdfox Sage Muted', windowsColor: '#525e54', saturation: 0.35, nordPull: 0.3 },
 	{ id: 'desert', label: 'Erdfox Desert', windowsColor: '#7e735f' },
 	// Desert sits opposite Nordfox on the hue wheel, so a smaller pull already cools it to khaki.
+	{ id: 'desert-cool', label: 'Erdfox Desert Cool', windowsColor: '#7e735f', saturation: 0.7, nordPull: 0.15 },
 	{ id: 'desert-muted', label: 'Erdfox Desert Muted', windowsColor: '#7e735f', saturation: 0.35, nordPull: 0.15 },
 ];
 
