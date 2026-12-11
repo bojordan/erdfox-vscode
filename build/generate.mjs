@@ -12,13 +12,15 @@ const root = new URL('../', import.meta.url);
 const verbose = process.argv.includes('--verbose');
 
 /**
- * Each variant is anchored to a Windows accent color. `saturation` multiplies the final chroma
- * of every color (default 1); muted variants use 0.5.
- * @type {{ id: string; label: string; windowsColor: string; saturation?: number }[]}
+ * Each variant is anchored to a Windows accent color. Optional knobs:
+ * - `saturation` multiplies the final chroma of every color (default 1).
+ * - `nordPull` rotates the anchor hue this fraction of the way back toward Nordfox's
+ *   blue-gray (default 0), making the variant colder.
+ * @type {{ id: string; label: string; windowsColor: string; saturation?: number; nordPull?: number }[]}
  */
 const variants = [
 	{ id: 'sage', label: 'Erdfox Sage', windowsColor: '#525e54' },
-	{ id: 'sage-muted', label: 'Erdfox Sage Muted', windowsColor: '#525e54', saturation: 0.5 },
+	{ id: 'sage-muted', label: 'Erdfox Sage Muted', windowsColor: '#525e54', saturation: 0.35, nordPull: 0.3 },
 	{ id: 'desert', label: 'Erdfox Desert', windowsColor: '#7e735f' },
 	{ id: 'desert-muted', label: 'Erdfox Desert Muted', windowsColor: '#7e735f', saturation: 0.5 },
 ];
@@ -108,13 +110,15 @@ function pullHue(h, target, amount) {
 // #endregion
 
 /**
- * @param {{ windowsColor: string; saturation?: number }} variant
+ * @param {{ windowsColor: string; saturation?: number; nordPull?: number }} variant
  * @returns {(color: string, isChrome: boolean) => string}
  */
 function createShifter(variant) {
 	const anchor = hexToOklch(variant.windowsColor);
-	const neutralChromaScale = anchor.c / hexToOklch(tuning.neutralReference).c;
+	const reference = hexToOklch(tuning.neutralReference);
+	const neutralChromaScale = anchor.c / reference.c;
 	const saturation = variant.saturation ?? 1;
+	const hue = pullHue(anchor.h, reference.h, variant.nordPull ?? 0);
 
 	return (color, isChrome) => {
 		const hex = color.slice(0, 7).toLowerCase();
@@ -125,11 +129,11 @@ function createShifter(variant) {
 
 		let shifted;
 		if (isNeutral) {
-			shifted = { l: lch.l, c: lch.c * neutralChromaScale, h: anchor.h };
+			shifted = { l: lch.l, c: lch.c * neutralChromaScale, h: hue };
 		} else if (isFrost && isChrome) {
-			shifted = { l: lch.l, c: lch.c * tuning.uiAccentChromaScale, h: anchor.h };
+			shifted = { l: lch.l, c: lch.c * tuning.uiAccentChromaScale, h: hue };
 		} else if (isFrost) {
-			shifted = { l: lch.l, c: lch.c * tuning.syntaxChromaScale, h: pullHue(lch.h, anchor.h, tuning.frostHuePull) };
+			shifted = { l: lch.l, c: lch.c * tuning.syntaxChromaScale, h: pullHue(lch.h, hue, tuning.frostHuePull) };
 		} else {
 			shifted = { l: lch.l, c: lch.c * tuning.syntaxChromaScale, h: lch.h };
 		}
