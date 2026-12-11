@@ -1,6 +1,8 @@
 .vscode/**
+.github/**
 build/**
 src/**
 out/**
 .gitignore
+.gitattributes
 *.vsix

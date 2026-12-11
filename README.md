@@ -29,12 +29,23 @@ Requires Node.js 18 or later. There are no dependencies to install.
 ```sh
 npm run build     # regenerate themes/*.json from src/nordfox-color-theme.json
 npm run preview   # write out/preview.html comparing Nordfox and every variant
+npm run icon      # redraw images/icon.png from the generated Sage theme
 npm run package   # build a .vsix with @vscode/vsce
 ```
 
 Press **F5** in VS Code to open an Extension Development Host with the themes loaded, then pick one with **Preferences: Color Theme**. Edit and rebuild; the host picks up theme file changes automatically.
 
 Don't edit `themes/*.json` by hand; they are overwritten by `npm run build`. Change the generator instead.
+
+## Releasing
+
+Publishing to the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=bojordan.erdfox) is automated by [.github/workflows/publish.yml](.github/workflows/publish.yml):
+
+1. Add a section for the new version to [CHANGELOG.md](CHANGELOG.md) and push it.
+2. Create a GitHub release tagged `vX.Y.Z`, for example `gh release create v0.1.0 --generate-notes`.
+3. The workflow sets `package.json` to the tag's version, checks that `themes/` matches the generator, packages and publishes the extension, and attaches the `.vsix` to the release.
+
+The workflow needs a `VSCE_PAT` repository secret: an Azure DevOps personal access token with the **Marketplace (Manage)** scope for the `bojordan` publisher.
 
 ## Credits
 
