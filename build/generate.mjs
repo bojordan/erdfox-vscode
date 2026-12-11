@@ -11,10 +11,16 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const verbose = process.argv.includes('--verbose');
 
-/** Each variant is anchored to a Windows accent color. */
+/**
+ * Each variant is anchored to a Windows accent color. `saturation` multiplies the final chroma
+ * of every color (default 1); muted variants use 0.5.
+ * @type {{ id: string; label: string; windowsColor: string; saturation?: number }[]}
+ */
 const variants = [
 	{ id: 'sage', label: 'Erdfox Sage', windowsColor: '#525e54' },
+	{ id: 'sage-muted', label: 'Erdfox Sage Muted', windowsColor: '#525e54', saturation: 0.5 },
 	{ id: 'desert', label: 'Erdfox Desert', windowsColor: '#7e735f' },
+	{ id: 'desert-muted', label: 'Erdfox Desert Muted', windowsColor: '#7e735f', saturation: 0.5 },
 ];
 
 const tuning = {
@@ -102,12 +108,13 @@ function pullHue(h, target, amount) {
 // #endregion
 
 /**
- * @param {{ windowsColor: string }} variant
+ * @param {{ windowsColor: string; saturation?: number }} variant
  * @returns {(color: string, isChrome: boolean) => string}
  */
 function createShifter(variant) {
 	const anchor = hexToOklch(variant.windowsColor);
 	const neutralChromaScale = anchor.c / hexToOklch(tuning.neutralReference).c;
+	const saturation = variant.saturation ?? 1;
 
 	return (color, isChrome) => {
 		const hex = color.slice(0, 7).toLowerCase();
@@ -126,7 +133,7 @@ function createShifter(variant) {
 		} else {
 			shifted = { l: lch.l, c: lch.c * tuning.syntaxChromaScale, h: lch.h };
 		}
-		return oklchToHex(shifted) + alpha;
+		return oklchToHex({ ...shifted, c: shifted.c * saturation }) + alpha;
 	};
 }
 
@@ -134,7 +141,7 @@ const colorPattern = /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/;
 
 /**
  * @param {any} base
- * @param {{ id: string; label: string; windowsColor: string }} variant
+ * @param {{ id: string; label: string; windowsColor: string; saturation?: number }} variant
  */
 function buildTheme(base, variant) {
 	const shift = createShifter(variant);

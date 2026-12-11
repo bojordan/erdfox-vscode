@@ -4,14 +4,14 @@
  * mock workbench (title, tabs, side bar, editor, terminal, status bar) using each theme's colors.
  * Run `npm run build` first, then `npm run preview` and open the file in a browser.
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = (/** @type {string} */ path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 
 const themes = [
 	read('src/nordfox-color-theme.json'),
-	...readdirSync(new URL('themes/', root)).filter(f => f.endsWith('.json')).sort().reverse().map(f => read(`themes/${f}`)),
+	...read('package.json').contributes.themes.map((/** @type {{ path: string }} */ t) => read(t.path)),
 ];
 
 /** Mirrors VS Code's TextMate scope matching closely enough for a preview: longest matching prefix wins. */

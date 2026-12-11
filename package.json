@@ -47,9 +47,19 @@
 				"path": "./themes/erdfox-sage-color-theme.json"
 			},
 			{
+				"label": "Erdfox Sage Muted",
+				"uiTheme": "vs-dark",
+				"path": "./themes/erdfox-sage-muted-color-theme.json"
+			},
+			{
 				"label": "Erdfox Desert",
 				"uiTheme": "vs-dark",
 				"path": "./themes/erdfox-desert-color-theme.json"
+			},
+			{
+				"label": "Erdfox Desert Muted",
+				"uiTheme": "vs-dark",
+				"path": "./themes/erdfox-desert-muted-color-theme.json"
 			}
 		]
 	}
