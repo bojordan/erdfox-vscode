@@ -1,0 +1,56 @@
+{
+	"name": "erdfox",
+	"displayName": "Erdfox",
+	"description": "Nordfox, but with earthen tones. Low-contrast dark themes in Sage and Desert.",
+	"version": "0.0.1",
+	"publisher": "bojordan",
+	"author": "Bo Jordan",
+	"license": "MIT",
+	"engines": {
+		"vscode": "^1.70.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"keywords": [
+		"theme",
+		"color-theme",
+		"dark",
+		"low contrast",
+		"earth",
+		"sage",
+		"desert",
+		"nordfox",
+		"nightfox"
+	],
+	"galleryBanner": {
+		"color": "#303631",
+		"theme": "dark"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/bojordan/erdfox-vscode.git"
+	},
+	"bugs": {
+		"url": "https://github.com/bojordan/erdfox-vscode/issues"
+	},
+	"scripts": {
+		"build": "node build/generate.mjs",
+		"preview": "node build/preview.mjs",
+		"package": "npx --yes @vscode/vsce package"
+	},
+	"contributes": {
+		"themes": [
+			{
+				"label": "Erdfox Sage",
+				"uiTheme": "vs-dark",
+				"path": "./themes/erdfox-sage-color-theme.json"
+			},
+			{
+				"label": "Erdfox Desert",
+				"uiTheme": "vs-dark",
+				"path": "./themes/erdfox-desert-color-theme.json"
+			}
+		]
+	}
+}
