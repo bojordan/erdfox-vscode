@@ -39,6 +39,7 @@
 		"build": "node build/generate.mjs",
 		"preview": "node build/preview.mjs",
 		"icon": "node build/icon.mjs",
+		"screenshots": "node build/screenshots.mjs",
 		"package": "npx --yes @vscode/vsce package"
 	},
 	"contributes": {

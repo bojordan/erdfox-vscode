@@ -4,6 +4,22 @@
 
 Erdfox is a family of low-contrast dark themes for VS Code. It keeps the exact contrast of [Nordfox](https://github.com/EdenEast/nightfox.nvim) and shifts its cool Nord blues to earth tones. "Erd" is German for *earth*, just as "Nord" is German for *north*.
 
+![Erdfox Sage](images/screenshots/erdfox-sage.png)
+
+## Install
+
+Search for **Erdfox** in the Extensions view, or run `ext install bojordan.erdfox` from Quick Open (`Ctrl+P`). Then pick a theme with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`).
+
+## Themes
+
+Two earth tones, each in three strengths. **Cool** and **Muted** shift the tone back toward Nordfox and lower its saturation; contrast is identical across all six.
+
+| Sage | Desert |
+| --- | --- |
+| **Erdfox Sage**<br>![Erdfox Sage](images/screenshots/erdfox-sage.png) | **Erdfox Desert**<br>![Erdfox Desert](images/screenshots/erdfox-desert.png) |
+| **Erdfox Sage Cool**<br>![Erdfox Sage Cool](images/screenshots/erdfox-sage-cool.png) | **Erdfox Desert Cool**<br>![Erdfox Desert Cool](images/screenshots/erdfox-desert-cool.png) |
+| **Erdfox Sage Muted**<br>![Erdfox Sage Muted](images/screenshots/erdfox-sage-muted.png) | **Erdfox Desert Muted**<br>![Erdfox Desert Muted](images/screenshots/erdfox-desert-muted.png) |
+
 | Theme | Based on | Character |
 | --- | --- | --- |
 | **Erdfox Sage** | Windows accent color *Sage* (`#525e54`) | Gray-green surfaces with a sage UI accent |
@@ -32,6 +48,7 @@ Requires Node.js 18 or later. There are no dependencies to install.
 npm run build     # regenerate themes/*.json from src/nordfox-color-theme.json
 npm run preview   # write out/preview.html comparing Nordfox and every variant
 npm run icon      # redraw images/icon.png from the generated Sage theme
+npm run screenshots  # capture images/screenshots/*.png in a real VS Code window (Windows)
 npm run package   # build a .vsix with @vscode/vsce
 ```
 

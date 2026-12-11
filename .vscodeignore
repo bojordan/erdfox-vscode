@@ -3,6 +3,7 @@
 build/**
 src/**
 out/**
+images/screenshots/**
 .gitignore
 .gitattributes
 *.vsix
