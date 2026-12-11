@@ -9,7 +9,7 @@ Erdfox is a family of low-contrast dark themes for VS Code. It keeps the exact c
 | **Erdfox Sage** | Windows accent color *Sage* (`#525e54`) | Gray-green surfaces with a sage UI accent |
 | **Erdfox Sage Muted** | Erdfox Sage at 35% saturation, hue pulled 30% back toward Nordfox | Cool, nearly gray surfaces with a hint of sage; softer syntax colors |
 | **Erdfox Desert** | Windows accent color *Camouflage Desert* (`#7e735f`) | Warm taupe surfaces with a tan UI accent |
-| **Erdfox Desert Muted** | Erdfox Desert at half saturation | Nearly gray surfaces with a hint of warmth; softer syntax colors |
+| **Erdfox Desert Muted** | Erdfox Desert at 35% saturation, hue pulled 15% back toward Nordfox | Cool khaki-gray surfaces; softer syntax colors |
 
 ## How the themes are made
 

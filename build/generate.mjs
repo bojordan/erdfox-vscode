@@ -22,7 +22,8 @@ const variants = [
 	{ id: 'sage', label: 'Erdfox Sage', windowsColor: '#525e54' },
 	{ id: 'sage-muted', label: 'Erdfox Sage Muted', windowsColor: '#525e54', saturation: 0.35, nordPull: 0.3 },
 	{ id: 'desert', label: 'Erdfox Desert', windowsColor: '#7e735f' },
-	{ id: 'desert-muted', label: 'Erdfox Desert Muted', windowsColor: '#7e735f', saturation: 0.5 },
+	// Desert sits opposite Nordfox on the hue wheel, so a smaller pull already cools it to khaki.
+	{ id: 'desert-muted', label: 'Erdfox Desert Muted', windowsColor: '#7e735f', saturation: 0.35, nordPull: 0.15 },
 ];
 
 const tuning = {
@@ -99,11 +100,17 @@ function oklchToHex(lch) {
 }
 
 /**
- * Rotates hue `h` toward `target` along the shorter arc.
- * @param {number} h @param {number} target @param {number} amount 0..1
+ * Rotates hue `h` toward `target` along the shorter arc, or along the arc that passes
+ * through hue `via` when one is given.
+ * @param {number} h @param {number} target @param {number} amount 0..1 @param {number} [via]
  */
-function pullHue(h, target, amount) {
-	const delta = ((target - h + 540) % 360) - 180;
+function pullHue(h, target, amount, via) {
+	let delta = ((target - h + 540) % 360) - 180;
+	if (via !== undefined) {
+		const toVia = ((via - h) % 360 + 360) % 360;
+		const forward = ((target - h) % 360 + 360) % 360;
+		delta = toVia <= forward ? forward : forward - 360;
+	}
 	return (h + delta * amount + 360) % 360;
 }
 
@@ -118,7 +125,8 @@ function createShifter(variant) {
 	const reference = hexToOklch(tuning.neutralReference);
 	const neutralChromaScale = anchor.c / reference.c;
 	const saturation = variant.saturation ?? 1;
-	const hue = pullHue(anchor.h, reference.h, variant.nordPull ?? 0);
+	// Colder means rotating through cyan (200°), never through the warm reds.
+	const hue = pullHue(anchor.h, reference.h, variant.nordPull ?? 0, 200);
 
 	return (color, isChrome) => {
 		const hex = color.slice(0, 7).toLowerCase();
