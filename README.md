@@ -18,13 +18,14 @@ Then pick a theme with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`).
 
 ## Dark themes
 
-Two earth tones, each in three strengths. **Cool** and **Muted** shift the tone back toward Nordfox and lower its saturation; contrast is identical across all six.
+Sage and Desert each come in three strengths. **Cool** and **Muted** shift the tone back toward Nordfox and lower its saturation. **Lichen** and **Limestone** are grayer takes on Sage and Desert that match the light themes of the same name. Contrast is identical across all eight.
 
 | Sage | Desert |
 | --- | --- |
 | **Erdfox Sage**<br>![Erdfox Sage](images/screenshots/erdfox-sage.png) | **Erdfox Desert**<br>![Erdfox Desert](images/screenshots/erdfox-desert.png) |
 | **Erdfox Sage Cool**<br>![Erdfox Sage Cool](images/screenshots/erdfox-sage-cool.png) | **Erdfox Desert Cool**<br>![Erdfox Desert Cool](images/screenshots/erdfox-desert-cool.png) |
 | **Erdfox Sage Muted**<br>![Erdfox Sage Muted](images/screenshots/erdfox-sage-muted.png) | **Erdfox Desert Muted**<br>![Erdfox Desert Muted](images/screenshots/erdfox-desert-muted.png) |
+| **Erdfox Lichen**<br>![Erdfox Lichen](images/screenshots/erdfox-lichen.png) | **Erdfox Limestone**<br>![Erdfox Limestone](images/screenshots/erdfox-limestone.png) |
 
 | Theme | Based on | Character |
 | --- | --- | --- |
@@ -34,6 +35,8 @@ Two earth tones, each in three strengths. **Cool** and **Muted** shift the tone 
 | **Erdfox Desert** | Windows accent color *Camouflage Desert* (`#7e735f`) | Warm taupe surfaces with a tan UI accent |
 | **Erdfox Desert Cool** | Erdfox Desert at 70% saturation, hue pulled 15% back toward Nordfox | Khaki-olive surfaces with a khaki UI accent |
 | **Erdfox Desert Muted** | Erdfox Desert at 35% saturation, hue pulled 15% back toward Nordfox | Cool khaki-gray surfaces; softer syntax colors |
+| **Erdfox Lichen** | Erdfox Sage with surfaces and text at 60% saturation, hue pushed 15% away from Nordfox | Warm gray-green surfaces with an olive-green UI accent; full-strength syntax colors |
+| **Erdfox Limestone** | Erdfox Desert with surfaces and text at 60% saturation, hue pulled 10% back toward Nordfox | Gray-khaki surfaces with a khaki UI accent; full-strength syntax colors |
 
 ## Light themes
 

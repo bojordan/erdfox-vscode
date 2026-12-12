@@ -80,6 +80,16 @@
 				"path": "./themes/erdfox-desert-muted-color-theme.json"
 			},
 			{
+				"label": "Erdfox Lichen",
+				"uiTheme": "vs-dark",
+				"path": "./themes/erdfox-lichen-color-theme.json"
+			},
+			{
+				"label": "Erdfox Limestone",
+				"uiTheme": "vs-dark",
+				"path": "./themes/erdfox-limestone-color-theme.json"
+			},
+			{
 				"label": "Erdfox Sage Light Mirror",
 				"uiTheme": "vs",
 				"path": "./themes/erdfox-sage-light-mirror-color-theme.json"

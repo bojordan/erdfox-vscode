@@ -51,15 +51,17 @@ const variants = [
 	// Desert sits opposite Nordfox on the hue wheel, so a smaller pull already cools it to khaki.
 	{ id: 'desert-cool', label: 'Erdfox Desert Cool', windowsColor: '#7e735f', saturation: 0.7, nordPull: 0.15 },
 	{ id: 'desert-muted', label: 'Erdfox Desert Muted', windowsColor: '#7e735f', saturation: 0.35, nordPull: 0.15 },
-	// Light candidates: one per light base for each earth tone.
+	// Lichen and Limestone are Sage and Desert with grayer surfaces and text, and each hue
+	// nudged toward the other's: Sage warmer, Desert cooler.
+	{ id: 'lichen', label: 'Erdfox Lichen', windowsColor: '#525e54', neutralSaturation: 0.6, nordPull: -0.15 },
+	{ id: 'limestone', label: 'Erdfox Limestone', windowsColor: '#7e735f', neutralSaturation: 0.6, nordPull: 0.1 },
+	// Light themes: one per light base for each earth tone.
 	{ id: 'sage-light-mirror', label: 'Erdfox Sage Light Mirror', windowsColor: '#525e54', base: 'mirror' },
 	{ id: 'sage-light-dawn', label: 'Erdfox Sage Light Dawn', windowsColor: '#525e54', base: 'dawnfox' },
 	{ id: 'sage-light-day', label: 'Erdfox Sage Light Day', windowsColor: '#525e54', base: 'dayfox' },
 	{ id: 'desert-light-mirror', label: 'Erdfox Desert Light Mirror', windowsColor: '#7e735f', base: 'mirror' },
 	{ id: 'desert-light-dawn', label: 'Erdfox Desert Light Dawn', windowsColor: '#7e735f', base: 'dawnfox' },
 	{ id: 'desert-light-day', label: 'Erdfox Desert Light Day', windowsColor: '#7e735f', base: 'dayfox' },
-	// Lichen and Limestone are Sage and Desert with grayer surfaces and text, and each hue
-	// nudged toward the other's: Sage warmer, Desert cooler.
 	{ id: 'lichen-light-mirror', label: 'Erdfox Lichen Light Mirror', windowsColor: '#525e54', base: 'mirror', neutralSaturation: 0.6, nordPull: -0.15 },
 	{ id: 'lichen-light-dawn', label: 'Erdfox Lichen Light Dawn', windowsColor: '#525e54', base: 'dawnfox', neutralSaturation: 0.6, nordPull: -0.15 },
 	{ id: 'lichen-light-day', label: 'Erdfox Lichen Light Day', windowsColor: '#525e54', base: 'dayfox', neutralSaturation: 0.6, nordPull: -0.15 },
