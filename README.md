@@ -8,6 +8,8 @@ Erdfox is a family of low-contrast dark and light themes for VS Code. The dark t
 
 ![Erdfox Sage](images/screenshots/erdfox-sage.png)
 
+> **A note while the light themes are new:** I'm living with all of these shades for a short while, and will then cull some of them to focus on the ones I prefer. If you have a favorite, please [speak up](https://github.com/bojordan/erdfox-vscode/issues). I'll be happy to keep it and focus on refining it.
+
 ## Install
 
 - **[Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=bojordan.erdfox)**, or
