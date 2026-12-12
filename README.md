@@ -1,6 +1,8 @@
-# Erdfox
+# [Erdfox](https://marketplace.visualstudio.com/items?itemName=bojordan.erdfox)
 
 *Nordfox, but with earthen tones.*
+
+[![Get it on the VS Code Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-525e54?logo=visualstudiocode)](https://marketplace.visualstudio.com/items?itemName=bojordan.erdfox) [![Preview in vscode.dev](https://img.shields.io/badge/preview%20in-vscode.dev-7e735f)](https://vscode.dev/theme/bojordan.erdfox) [![Version](https://vsmarketplacebadges.dev/version-short/bojordan.erdfox.svg)](https://marketplace.visualstudio.com/items?itemName=bojordan.erdfox) [![Installs](https://vsmarketplacebadges.dev/installs-short/bojordan.erdfox.svg)](https://marketplace.visualstudio.com/items?itemName=bojordan.erdfox) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Erdfox is a family of low-contrast dark themes for VS Code. It keeps the exact contrast of [Nordfox](https://github.com/EdenEast/nightfox.nvim) and shifts its cool Nord blues to earth tones. "Erd" is German for *earth*, just as "Nord" is German for *north*.
 
@@ -8,7 +10,11 @@ Erdfox is a family of low-contrast dark themes for VS Code. It keeps the exact c
 
 ## Install
 
-Search for **Erdfox** in the Extensions view, or run `ext install bojordan.erdfox` from Quick Open (`Ctrl+P`). Then pick a theme with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`).
+- **[Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=bojordan.erdfox)**, or
+- search for **Erdfox** in the Extensions view (`Ctrl+Shift+X`), or
+- run `code --install-extension bojordan.erdfox`.
+
+Then pick a theme with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`).
 
 ## Themes
 
@@ -29,42 +35,39 @@ Two earth tones, each in three strengths. **Cool** and **Muted** shift the tone 
 | **Erdfox Desert Cool** | Erdfox Desert at 70% saturation, hue pulled 15% back toward Nordfox | Khaki-olive surfaces with a khaki UI accent |
 | **Erdfox Desert Muted** | Erdfox Desert at 35% saturation, hue pulled 15% back toward Nordfox | Cool khaki-gray surfaces; softer syntax colors |
 
-## How the themes are made
+## Customizing
 
-The themes are generated from Nordfox by [build/generate.mjs](build/generate.mjs). Every color is converted to [OKLCH](https://oklch.com), a perceptual color space, and keeps its exact lightness. That is what preserves Nordfox's contrast. Only hue and chroma change:
+Override any [theme color](https://code.visualstudio.com/api/references/theme-color) for one Erdfox variant with `workbench.colorCustomizations` in your `settings.json`:
 
-- **Neutrals** (backgrounds, borders, text, comments) rotate to the variant's hue. Their chroma is scaled so Nordfox's mid-tone neutral matches the Windows accent color's saturation.
-- **The UI accent** (buttons, badges, active borders, links) becomes the variant's hue.
-- **Syntax and status colors** keep their hue so errors stay red and added lines stay green. They are muted slightly, and Nordfox's blues are pulled partway toward the earth tone.
-- **Muted variants** then scale down the chroma of every color, so they keep the same contrast with less color. A variant can also pull its hue back toward Nordfox's blue-gray (`nordPull`) for a colder look.
-
-The knobs live in the `tuning` object at the top of the generator, and new variants are one line in its `variants` list.
-
-## Development
-
-Requires Node.js 18 or later. There are no dependencies to install.
-
-```sh
-npm run build     # regenerate themes/*.json from src/nordfox-color-theme.json
-npm run preview   # write out/preview.html comparing Nordfox and every variant
-npm run icon      # redraw images/icon.png from the generated Sage theme
-npm run screenshots  # capture images/screenshots/*.png in a real VS Code window (Windows)
-npm run package   # build a .vsix with @vscode/vsce
+```jsonc
+"workbench.colorCustomizations": {
+  "[Erdfox Sage]": {
+    "editor.background": "#262b27",
+    "statusBar.background": "#3b443d"
+  }
+}
 ```
 
-Press **F5** in VS Code to open an Extension Development Host with the themes loaded, then pick one with **Preferences: Color Theme**. Edit and rebuild; the host picks up theme file changes automatically.
+Syntax colors work the same way with `editor.tokenColorCustomizations`. Run **Developer: Inspect Editor Tokens and Scopes** to find the scope under the cursor:
 
-Don't edit `themes/*.json` by hand; they are overwritten by `npm run build`. Change the generator instead.
+```jsonc
+"editor.tokenColorCustomizations": {
+  "[Erdfox Desert]": {
+    "comments": { "fontStyle": "italic" },
+    "textMateRules": [
+      { "scope": "keyword.control", "settings": { "fontStyle": "italic" } }
+    ]
+  }
+}
+```
 
-## Releasing
+## Changelog
 
-Publishing to the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=bojordan.erdfox) is automated by [.github/workflows/publish.yml](.github/workflows/publish.yml):
+See [CHANGELOG.md](CHANGELOG.md).
 
-1. Add a section for the new version to [CHANGELOG.md](CHANGELOG.md) and push it.
-2. Create a GitHub release tagged `vX.Y.Z`, for example `gh release create v0.1.0 --generate-notes`.
-3. The workflow sets `package.json` to the tag's version, checks that `themes/` matches the generator, packages and publishes the extension, and attaches the `.vsix` to the release.
+## Contributing
 
-The workflow needs a `VSCE_PAT` repository secret: an Azure DevOps personal access token with the **Marketplace (Manage)** scope for the `bojordan` publisher.
+Issues and pull requests are welcome on [GitHub](https://github.com/bojordan/erdfox-vscode/issues). The themes are generated from Nordfox in the [OKLCH](https://oklch.com) color space; [CONTRIBUTING.md](CONTRIBUTING.md) explains how, and covers building, previewing, and releasing.
 
 ## Credits
 
@@ -73,3 +76,7 @@ The workflow needs a `VSCE_PAT` repository secret: an Azure DevOps personal acce
 - [Nord](https://www.nordtheme.com) by Sven Greb, the palette Nordfox is built on (MIT).
 
 Erdfox is not affiliated with or endorsed by these projects.
+
+## License
+
+[MIT](LICENSE)

@@ -7,3 +7,4 @@ images/screenshots/**
 .gitignore
 .gitattributes
 *.vsix
+CONTRIBUTING.md
