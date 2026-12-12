@@ -11,15 +11,24 @@ The themes are generated from Nordfox by [build/generate.mjs](build/generate.mjs
 
 The knobs live in the `tuning` object at the top of the generator, and new variants are one line in its `variants` list.
 
+### Light themes
+
+Light variants get the same hue treatment on a light base, chosen with a variant's `base`. Each base has Nordfox's exact structure, so Nordfox's color under the same key tells whether a color is a neutral, the UI accent or a syntax color. Neutrals and the UI accent take their chroma from Nordfox, so a light variant is as colorful as its dark sibling.
+
+- **`mirror`** is Nordfox itself with lightness flipped. Each color keeps its WCAG contrast ratio against the editor background, which becomes a light paper. Surfaces darker than the editor (side bar, title bar) stay darker than it, so text on them has less contrast than in Nordfox.
+- **`dawnfox`** and **`dayfox`** are Nightfox's own light themes, vendored in `src/`. Colors keep their lightness, so the variant has that theme's contrast: soft for Dawnfox, crisp for Dayfox.
+
+In every light variant, selections that sit on the side bar color (lists, menus, the quick pick) are set to a fixed contrast below the side bar (`lightRaisedContrast`). Nordfox's side bar is darker than its editor and its selections lighter; on a light base both end up just below the editor and would otherwise blend.
+
 ## Development
 
 Requires Node.js 18 or later. There are no dependencies to install.
 
 ```sh
-npm run build     # regenerate themes/*.json from src/nordfox-color-theme.json
-npm run preview   # write out/preview.html comparing Nordfox and every variant
+npm run build     # regenerate themes/*.json from the base themes in src/
+npm run preview   # write out/preview.html comparing the base themes and every variant
 npm run icon      # redraw images/icon.png from the generated Sage theme
-npm run screenshots  # capture images/screenshots/*.png in a real VS Code window (Windows)
+npm run screenshots  # capture images/screenshots/*.png in a real VS Code window (Windows or macOS)
 npm run package   # build a .vsix with @vscode/vsce
 ```
 

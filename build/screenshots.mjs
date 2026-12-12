@@ -6,8 +6,8 @@
  * sample project, then switches `workbench.colorTheme` for each theme in package.json and
  * captures images/screenshots/<theme>.png over the Chrome DevTools Protocol.
  *
- * Usage: npm run screenshots
- * Set VSCODE_PATH to use a VS Code executable other than the default per-user install.
+ * Usage: npm run screenshots (Windows or macOS)
+ * Set VSCODE_PATH to use a VS Code executable other than the default install.
  */
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -18,7 +18,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const readJson = (/** @type {string} */ path) => JSON.parse(readFileSync(join(root, path), 'utf8'));
 const pkg = readJson('package.json');
-const codePath = process.env.VSCODE_PATH ?? join(process.env.LOCALAPPDATA ?? '', 'Programs', 'Microsoft VS Code', 'Code.exe');
+const isMac = process.platform === 'darwin';
+const codePath = process.env.VSCODE_PATH ?? (isMac
+	? '/Applications/Visual Studio Code.app/Contents/MacOS/Code'
+	: join(process.env.LOCALAPPDATA ?? '', 'Programs', 'Microsoft VS Code', 'Code.exe'));
+// CDP modifier bits. Shortcuts that use Ctrl on Windows use Cmd on macOS, except the few
+// that macOS VS Code also binds to Ctrl (toggle terminal, go to line).
+const ctrl = 2;
+const primary = isMac ? 4 : ctrl;
 const port = 9333;
 const windowSize = { width: 1280, height: 800 };
 
@@ -232,15 +239,22 @@ function writeSettings(theme) {
 		'extensions.autoUpdate': false,
 		'extensions.ignoreRecommendations': true,
 		'git.openRepositoryInParentFolders': 'never',
-		'editor.fontFamily': '\'Cascadia Code\', Consolas, monospace',
+		'editor.fontFamily': '\'Cascadia Code\', Consolas, Menlo, monospace',
 		'editor.fontSize': 14,
 		'editor.lineHeight': 21,
 		'editor.stickyScroll.enabled': false,
-		'terminal.integrated.fontFamily': '\'Cascadia Mono\', Consolas, monospace',
+		'terminal.integrated.fontFamily': '\'Cascadia Mono\', Consolas, Menlo, monospace',
 		'terminal.integrated.fontSize': 13,
 		'terminal.integrated.defaultProfile.windows': 'Command Prompt',
 		'terminal.integrated.env.windows': { PROMPT: 'trail-planner $G ' },
 		'terminal.integrated.enablePersistentSessions': false,
+		// macOS: a zsh that skips the user's startup files, with the same plain prompt.
+		...(isMac ? {
+			'terminal.integrated.profiles.osx': { plain: { path: '/bin/zsh', args: ['-f'] } },
+			'terminal.integrated.defaultProfile.osx': 'plain',
+			'terminal.integrated.env.osx': { PROMPT: 'trail-planner > ' },
+			'terminal.integrated.shellIntegration.enabled': false,
+		} : {}),
 	}, null, '\t'));
 }
 
@@ -264,6 +278,8 @@ async function main() {
 		`--user-data-dir=${userData}`,
 		`--extensions-dir=${extensions}`,
 		`--remote-debugging-port=${port}`,
+		// Match the 1.25x scaling of the Windows captures, whatever the display's own scaling.
+		...(isMac ? ['--force-device-scale-factor=1.25'] : []),
 		'--disable-workspace-trust',
 		'--skip-release-notes',
 		'--new-window',
@@ -295,27 +311,27 @@ async function main() {
 		console.log(`Workbench ready at ${await evaluate('`${innerWidth}x${innerHeight} @${devicePixelRatio}x`')}.`);
 
 		// Make trailPlanner.ts the active editor; command-line file order doesn't reliably decide that.
-		await key('p', 'KeyP', 80, 2);
+		await key('p', 'KeyP', 80, primary);
 		await sleep(1000);
 		await cdp.send('Input.insertText', { text: 'trailPlanner.ts' });
 		await sleep(1500);
 		await key('Enter', 'Enter', 13);
 		await waitFor('trailPlanner.ts', `!!document.querySelector('.part.editor .monaco-editor .view-lines')?.textContent.includes('TrailPlanner')`);
 
-		// Open the terminal, clear the Windows banner, and print some colored git output.
-		await key('`', 'Backquote', 192, 2);
+		// Open the terminal, clear the shell's banner, and print some colored git output.
+		await key('`', 'Backquote', 192, ctrl);
 		await sleep(3000);
-		await cdp.send('Input.insertText', { text: 'cls' });
+		await cdp.send('Input.insertText', { text: isMac ? 'clear' : 'cls' });
 		await key('Enter', 'Enter', 13);
 		await sleep(1000);
-		await cdp.send('Input.insertText', { text: 'git --no-pager log --oneline --graph --decorate --color=always & git -c color.status=always status -s' });
+		await cdp.send('Input.insertText', { text: `git --no-pager log --oneline --graph --decorate --color=always ${isMac ? ';' : '&'} git -c color.status=always status -s` });
 		await key('Enter', 'Enter', 13);
 		await sleep(2000);
 
 		// Focus the editor, scroll so the TrailPlanner class fills it, then move the cursor down
 		// to the climbing comment (line 40) without scrolling.
-		await key('1', 'Digit1', 49, 2);
-		await key('g', 'KeyG', 71, 2);
+		await key('1', 'Digit1', 49, primary);
+		await key('g', 'KeyG', 71, ctrl);
 		await sleep(500);
 		await cdp.send('Input.insertText', { text: '34' });
 		await key('Enter', 'Enter', 13);

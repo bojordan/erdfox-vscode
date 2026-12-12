@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Light themes in four earth tones: Sage, Desert, Lichen (a grayer, warmer Sage) and Limestone (a grayer, cooler Desert).
+- Each tone comes in three styles: Mirror (Nordfox with its lightness flipped, keeping its contrast), Dawn (soft, from Dawnfox) and Day (crisp, from Dayfox).
+
 ## 0.1.0
 
 - Initial Erdfox Sage and Erdfox Desert themes, generated from Nordfox.

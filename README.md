@@ -4,7 +4,7 @@
 
 [![Get it on the VS Code Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-525e54?logo=visualstudiocode)](https://marketplace.visualstudio.com/items?itemName=bojordan.erdfox) [![Preview in vscode.dev](https://img.shields.io/badge/preview%20in-vscode.dev-7e735f)](https://vscode.dev/theme/bojordan.erdfox) [![Version](https://vsmarketplacebadges.dev/version-short/bojordan.erdfox.svg)](https://marketplace.visualstudio.com/items?itemName=bojordan.erdfox) [![Installs](https://vsmarketplacebadges.dev/installs-short/bojordan.erdfox.svg)](https://marketplace.visualstudio.com/items?itemName=bojordan.erdfox) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Erdfox is a family of low-contrast dark themes for VS Code. It keeps the exact contrast of [Nordfox](https://github.com/EdenEast/nightfox.nvim) and shifts its cool Nord blues to earth tones. "Erd" is German for *earth*, just as "Nord" is German for *north*.
+Erdfox is a family of low-contrast dark and light themes for VS Code. The dark themes keep the exact contrast of [Nordfox](https://github.com/EdenEast/nightfox.nvim) and shift its cool Nord blues to earth tones. The light themes bring the same earth tones to light backgrounds. "Erd" is German for *earth*, just as "Nord" is German for *north*.
 
 ![Erdfox Sage](images/screenshots/erdfox-sage.png)
 
@@ -16,7 +16,7 @@ Erdfox is a family of low-contrast dark themes for VS Code. It keeps the exact c
 
 Then pick a theme with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`).
 
-## Themes
+## Dark themes
 
 Two earth tones, each in three strengths. **Cool** and **Muted** shift the tone back toward Nordfox and lower its saturation; contrast is identical across all six.
 
@@ -34,6 +34,30 @@ Two earth tones, each in three strengths. **Cool** and **Muted** shift the tone 
 | **Erdfox Desert** | Windows accent color *Camouflage Desert* (`#7e735f`) | Warm taupe surfaces with a tan UI accent |
 | **Erdfox Desert Cool** | Erdfox Desert at 70% saturation, hue pulled 15% back toward Nordfox | Khaki-olive surfaces with a khaki UI accent |
 | **Erdfox Desert Muted** | Erdfox Desert at 35% saturation, hue pulled 15% back toward Nordfox | Cool khaki-gray surfaces; softer syntax colors |
+
+## Light themes
+
+Four earth tones, each in three styles. The styles differ in where their lightness and syntax colors come from:
+
+| Style | Built from | Character |
+| --- | --- | --- |
+| **Mirror** | Nordfox with its lightness flipped | Toned paper with dark olive, brown and teal syntax. Text and syntax keep Nordfox's contrast against the editor background. |
+| **Dawn** | [Dawnfox](https://github.com/EdenEast/nightfox.nvim), Nightfox's soft light theme | The brightest paper and the lowest contrast, with pastel syntax |
+| **Day** | [Dayfox](https://github.com/EdenEast/nightfox.nvim), Nightfox's crisp light theme | The darkest text and the highest contrast, with vivid syntax |
+
+| | Mirror | Dawn | Day |
+| --- | --- | --- | --- |
+| **Sage** | ![Erdfox Sage Light Mirror](images/screenshots/erdfox-sage-light-mirror.png) | ![Erdfox Sage Light Dawn](images/screenshots/erdfox-sage-light-dawn.png) | ![Erdfox Sage Light Day](images/screenshots/erdfox-sage-light-day.png) |
+| **Desert** | ![Erdfox Desert Light Mirror](images/screenshots/erdfox-desert-light-mirror.png) | ![Erdfox Desert Light Dawn](images/screenshots/erdfox-desert-light-dawn.png) | ![Erdfox Desert Light Day](images/screenshots/erdfox-desert-light-day.png) |
+| **Lichen** | ![Erdfox Lichen Light Mirror](images/screenshots/erdfox-lichen-light-mirror.png) | ![Erdfox Lichen Light Dawn](images/screenshots/erdfox-lichen-light-dawn.png) | ![Erdfox Lichen Light Day](images/screenshots/erdfox-lichen-light-day.png) |
+| **Limestone** | ![Erdfox Limestone Light Mirror](images/screenshots/erdfox-limestone-light-mirror.png) | ![Erdfox Limestone Light Dawn](images/screenshots/erdfox-limestone-light-dawn.png) | ![Erdfox Limestone Light Day](images/screenshots/erdfox-limestone-light-day.png) |
+
+| Tone | Themes | Character |
+| --- | --- | --- |
+| **Sage** | Erdfox Sage Light Mirror, Dawn, Day | Pale gray-green paper with a sage UI accent |
+| **Desert** | Erdfox Desert Light Mirror, Dawn, Day | Warm parchment paper with a tan UI accent |
+| **Lichen** | Erdfox Lichen Light Mirror, Dawn, Day | Sage with grayer surfaces and a slightly warmer hue; olive-green UI accent |
+| **Limestone** | Erdfox Limestone Light Mirror, Dawn, Day | Desert with grayer surfaces and a slightly cooler hue; khaki UI accent |
 
 ## Customizing
 
@@ -71,8 +95,8 @@ Issues and pull requests are welcome on [GitHub](https://github.com/bojordan/erd
 
 ## Credits
 
-- [nightfox.nvim](https://github.com/EdenEast/nightfox.nvim) by EdenEast, the source of the Nordfox design (MIT).
-- [Nightfox Themes for VSCode](https://github.com/malhar212/nightfox.vscode) by malhar212, the VS Code port that `src/nordfox-color-theme.json` comes from (MIT).
+- [nightfox.nvim](https://github.com/EdenEast/nightfox.nvim) by EdenEast, the source of the Nordfox, Dawnfox and Dayfox designs (MIT).
+- [Nightfox Themes for VSCode](https://github.com/malhar212/nightfox.vscode) by malhar212, the VS Code port that the base themes in `src/` come from (MIT).
 - [Nord](https://www.nordtheme.com) by Sven Greb, the palette Nordfox is built on (MIT).
 
 Erdfox is not affiliated with or endorsed by these projects.

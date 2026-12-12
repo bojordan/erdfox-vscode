@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Writes out/preview.html: Nordfox and every generated Erdfox variant side by side, with a
+ * Writes out/preview.html: the Nightfox base themes and every generated Erdfox variant side by side, with a
  * mock workbench (title, tabs, side bar, editor, terminal, status bar) using each theme's colors.
  * Run `npm run build` first, then `npm run preview` and open the file in a browser.
  */
@@ -9,10 +9,14 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const read = (/** @type {string} */ path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 
-const themes = [
-	read('src/nordfox-color-theme.json'),
-	...read('package.json').contributes.themes.map((/** @type {{ path: string }} */ t) => read(t.path)),
+const generated = read('package.json').contributes.themes.map((/** @type {{ path: string }} */ t) => read(t.path));
+const ofType = (/** @type {string} */ type) => generated.filter((/** @type {{ type: string }} */ t) => t.type === type);
+// Each row starts with the Nightfox themes it was generated from.
+const rows = [
+	[read('src/nordfox-color-theme.json'), ...ofType('dark')],
+	[read('src/dawnfox-color-theme.json'), read('src/dayfox-color-theme.json'), ...ofType('light')],
 ];
+const themes = rows.flat();
 
 /** Mirrors VS Code's TextMate scope matching closely enough for a preview: longest matching prefix wins. */
 function tokenColor(/** @type {any} */ theme, /** @type {string} */ scope) {
@@ -100,7 +104,8 @@ function renderTheme(/** @type {any} */ t) {
 
 const html = `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Erdfox preview</title><style>
-body { margin: 0; padding: 16px; background: #111; display: flex; gap: 16px; flex-wrap: wrap; font: 12px 'Segoe UI', sans-serif; }
+body { margin: 0; padding: 16px; background: #111; font: 12px 'Segoe UI', sans-serif; }
+.row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
 .win { width: 400px; border-radius: 6px; overflow: hidden; }
 .title { padding: 6px; text-align: center; }
 .body { display: flex; height: 400px; }
@@ -114,7 +119,7 @@ body { margin: 0; padding: 16px; background: #111; display: flex; gap: 16px; fle
 .term { padding: 6px; line-height: 0; } .sw { display: inline-block; width: 24px; height: 14px; margin: 1px; }
 .status { padding: 3px 6px; display: flex; gap: 10px; }
 </style></head><body>
-${themes.map(renderTheme).join('\n')}
+${rows.map(row => `<div class="row">\n${row.map(renderTheme).join('\n')}\n</div>`).join('\n')}
 </body></html>`;
 
 mkdirSync(new URL('out/', root), { recursive: true });

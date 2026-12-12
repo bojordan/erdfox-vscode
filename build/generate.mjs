@@ -1,10 +1,12 @@
 // @ts-check
 /**
- * Generates the Erdfox color themes from the vendored Nordfox base theme.
+ * Generates the Erdfox color themes from the vendored Nightfox-family base themes.
  *
- * Every color keeps its exact OKLCH lightness, so each variant has the same
- * contrast as Nordfox. Only hue and chroma are shifted toward the variant's
- * earth tone. Run with `npm run build`; pass `--verbose` to print the mapping.
+ * Dark variants come from Nordfox. Every color keeps its exact OKLCH lightness, so each
+ * variant has the same contrast as Nordfox. Only hue and chroma are shifted toward the
+ * variant's earth tone. Light variants get the same hue treatment on a light base: either
+ * Nordfox with its lightness mirrored, or one of Nightfox's own light themes.
+ * Run with `npm run build`; pass `--verbose` to print the mapping.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -12,11 +14,34 @@ const root = new URL('../', import.meta.url);
 const verbose = process.argv.includes('--verbose');
 
 /**
+ * The themes a variant can be built from. Every base has Nordfox's exact structure, so
+ * Nordfox's color under the same key tells what role a base color plays (neutral, UI accent
+ * or syntax). Knobs:
+ * - `syntaxChromaScale` multiplies the chroma of syntax and status colors; < 1 mutes them
+ *   toward earthier tones.
+ * - `mirror` flips lightness around the editor background: each color keeps its WCAG contrast
+ *   ratio against the editor background, which becomes a paper of OKLCH lightness `paper`.
+ *   Surfaces darker than the editor background (side bar, title bar) stay darker than it.
+ * @type {Record<string, { file: string; type: 'dark' | 'light'; syntaxChromaScale: number; mirror?: { paper: number } }>}
+ */
+const bases = {
+	nordfox: { file: 'src/nordfox-color-theme.json', type: 'dark', syntaxChromaScale: 0.85 },
+	mirror: { file: 'src/nordfox-color-theme.json', type: 'light', syntaxChromaScale: 1, mirror: { paper: 0.945 } },
+	dayfox: { file: 'src/dayfox-color-theme.json', type: 'light', syntaxChromaScale: 0.7 },
+	dawnfox: { file: 'src/dawnfox-color-theme.json', type: 'light', syntaxChromaScale: 0.85 },
+};
+
+/**
  * Each variant is anchored to a Windows accent color. Optional knobs:
+ * - `base` names the entry of `bases` to build from (default `nordfox`).
  * - `saturation` multiplies the final chroma of every color (default 1).
+ * - `neutralSaturation` multiplies the chroma of the neutrals only (default 1); < 1 makes
+ *   surfaces and text grayer and leaves the UI accent and syntax colors alone.
  * - `nordPull` rotates the anchor hue this fraction of the way back toward Nordfox's
- *   blue-gray (default 0), making the variant colder.
- * @type {{ id: string; label: string; windowsColor: string; saturation?: number; nordPull?: number }[]}
+ *   blue-gray (default 0), making the variant colder. A negative value rotates away from
+ *   it, making the variant warmer.
+ * @typedef {{ id: string; label: string; windowsColor: string; base?: string; saturation?: number; neutralSaturation?: number; nordPull?: number }} Variant
+ * @type {Variant[]}
  */
 const variants = [
 	{ id: 'sage', label: 'Erdfox Sage', windowsColor: '#525e54' },
@@ -26,6 +51,21 @@ const variants = [
 	// Desert sits opposite Nordfox on the hue wheel, so a smaller pull already cools it to khaki.
 	{ id: 'desert-cool', label: 'Erdfox Desert Cool', windowsColor: '#7e735f', saturation: 0.7, nordPull: 0.15 },
 	{ id: 'desert-muted', label: 'Erdfox Desert Muted', windowsColor: '#7e735f', saturation: 0.35, nordPull: 0.15 },
+	// Light candidates: one per light base for each earth tone.
+	{ id: 'sage-light-mirror', label: 'Erdfox Sage Light Mirror', windowsColor: '#525e54', base: 'mirror' },
+	{ id: 'sage-light-dawn', label: 'Erdfox Sage Light Dawn', windowsColor: '#525e54', base: 'dawnfox' },
+	{ id: 'sage-light-day', label: 'Erdfox Sage Light Day', windowsColor: '#525e54', base: 'dayfox' },
+	{ id: 'desert-light-mirror', label: 'Erdfox Desert Light Mirror', windowsColor: '#7e735f', base: 'mirror' },
+	{ id: 'desert-light-dawn', label: 'Erdfox Desert Light Dawn', windowsColor: '#7e735f', base: 'dawnfox' },
+	{ id: 'desert-light-day', label: 'Erdfox Desert Light Day', windowsColor: '#7e735f', base: 'dayfox' },
+	// Lichen and Limestone are Sage and Desert with grayer surfaces and text, and each hue
+	// nudged toward the other's: Sage warmer, Desert cooler.
+	{ id: 'lichen-light-mirror', label: 'Erdfox Lichen Light Mirror', windowsColor: '#525e54', base: 'mirror', neutralSaturation: 0.6, nordPull: -0.15 },
+	{ id: 'lichen-light-dawn', label: 'Erdfox Lichen Light Dawn', windowsColor: '#525e54', base: 'dawnfox', neutralSaturation: 0.6, nordPull: -0.15 },
+	{ id: 'lichen-light-day', label: 'Erdfox Lichen Light Day', windowsColor: '#525e54', base: 'dayfox', neutralSaturation: 0.6, nordPull: -0.15 },
+	{ id: 'limestone-light-mirror', label: 'Erdfox Limestone Light Mirror', windowsColor: '#7e735f', base: 'mirror', neutralSaturation: 0.6, nordPull: 0.1 },
+	{ id: 'limestone-light-dawn', label: 'Erdfox Limestone Light Dawn', windowsColor: '#7e735f', base: 'dawnfox', neutralSaturation: 0.6, nordPull: 0.1 },
+	{ id: 'limestone-light-day', label: 'Erdfox Limestone Light Day', windowsColor: '#7e735f', base: 'dayfox', neutralSaturation: 0.6, nordPull: 0.1 },
 ];
 
 const tuning = {
@@ -34,10 +74,13 @@ const tuning = {
 	neutralReference: '#5a657d',
 	// Chroma multiplier for Nordfox's blue UI accent once it is recolored to the earth tone.
 	uiAccentChromaScale: 1,
-	// Chroma multiplier for syntax and status colors; < 1 mutes them toward earthier tones.
-	syntaxChromaScale: 0.85,
 	// Fraction of the way Nordfox's blues ("frost") rotate toward the earth tone in syntax.
 	frostHuePull: 0.3,
+	// Light themes only: WCAG contrast of a raised surface against the side bar it sits on,
+	// keyed by the Nordfox color that plays the role.
+	// Nordfox's side bar color, the role of every base's `sideBar.background`.
+	chromeRole: '#232831',
+	lightRaisedContrast: /** @type {Record<string, number>} */ ({ '#39404f': 1.12, '#3e4a5b': 1.25, '#444c5e': 1.25 }),
 };
 
 // Nordfox's terminal bright black is a saturated slate; treat it as a neutral.
@@ -46,6 +89,19 @@ const extraNeutrals = new Set(['#465780']);
 // `colors` keys whose hue carries meaning (diagnostics, git, diff, terminal, ...). Their
 // colors get the syntax treatment instead of becoming the variant's UI accent.
 const semanticColorKey = /^(terminal\.ansi|charts\.|gitDecoration\.|editorBracketHighlight\.|merge\.|diffEditor\.|symbolIcon\.|testing\.|debug|problems|notifications(Error|Warning|Info)Icon|inputValidation\.(error|warning|info)|editor(Error|Warning|Info|Hint)\.|editorGutter\.(modified|added|deleted)|editorOverviewRuler\.(error|warning|info|modified|added|deleted))/;
+
+// Selections and other raised surfaces that sit on the side bar color (lists, menus, quick
+// pick, status bar). In Nordfox the side bar is darker than the editor and these are lighter,
+// so they stand out. In a light theme both are darker than the editor and would blend, so
+// these are set to a fixed contrast below the side bar instead.
+const raisedOnChromeKey = /^(list\.(activeSelection|inactiveSelection|focus|hover)Background|listFilterWidget\.background|quickInputList\.focusBackground|menu(bar)?\.selectionBackground|editorSuggestWidget\.selectedBackground|peekViewResult\.selectionBackground|statusBarItem\.prominent(Hover)?Background|button\.secondaryBackground)$/;
+
+// Mirrored themes leave the terminal's blacks and whites alone, as Nightfox's light themes do.
+const unmirroredColorKey = /^terminal\.ansi(Bright)?(Black|White)$/;
+
+// Overlay strengths that Nightfox's light themes change from the dark ones; mirrored themes follow.
+/** @type {Record<string, string>} */
+const mirroredAlpha = { 'widget.shadow': '1a', 'scrollbar.shadow': '1a', 'list.hoverBackground': 'cc' };
 
 // #region OKLCH color math
 
@@ -83,6 +139,14 @@ function oklchToRgb({ l: L, c, h }) {
 	].map(toGamma);
 }
 
+/** WCAG relative luminance. @param {number[]} rgb gamma-encoded sRGB channels */
+const luminance = rgb => {
+	const [r, g, b] = rgb.map(v => toLinear(Math.min(1, Math.max(0, v))));
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+/** @param {string} hex `#rrggbb` */
+const hexLuminance = hex => luminance([1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255));
+
 /**
  * Converts to hex, reducing chroma (never lightness) until the color fits in sRGB.
  * @param {{ l: number; c: number; h: number }} lch
@@ -102,12 +166,28 @@ function oklchToHex(lch) {
 }
 
 /**
+ * Finds the lightness at which a color of this chroma and hue has the given luminance.
+ * @param {{ c: number; h: number }} ch @param {number} target WCAG relative luminance
+ */
+function lightnessForLuminance(ch, target) {
+	let lo = 0, hi = 1;
+	for (let i = 0; i < 24; i++) {
+		const mid = (lo + hi) / 2;
+		if (hexLuminance(oklchToHex({ ...ch, l: mid })) < target) { lo = mid; } else { hi = mid; }
+	}
+	return (lo + hi) / 2;
+}
+
+/** Signed degrees from hue `h` to `target` along the shorter arc. @param {number} h @param {number} target */
+const shortArc = (h, target) => ((target - h + 540) % 360) - 180;
+
+/**
  * Rotates hue `h` toward `target` along the shorter arc, or along the arc that passes
  * through hue `via` when one is given.
  * @param {number} h @param {number} target @param {number} amount 0..1 @param {number} [via]
  */
 function pullHue(h, target, amount, via) {
-	let delta = ((target - h + 540) % 360) - 180;
+	let delta = shortArc(h, target);
 	if (via !== undefined) {
 		const toVia = ((via - h) % 360 + 360) % 360;
 		const forward = ((target - h) % 360 + 360) % 360;
@@ -119,76 +199,113 @@ function pullHue(h, target, amount, via) {
 // #endregion
 
 /**
- * @param {{ windowsColor: string; saturation?: number; nordPull?: number }} variant
- * @returns {(color: string, isChrome: boolean) => string}
+ * @param {Variant} variant
+ * @param {string} editorBackground the base's `editor.background`
+ * @param {string} chromeBackground the base's `sideBar.background`
+ * @returns {(color: string, role: string, isChrome: boolean, key?: string) => string} `role` is
+ * Nordfox's color for the same key
  */
-function createShifter(variant) {
+function createShifter(variant, editorBackground, chromeBackground) {
+	const base = bases[variant.base ?? 'nordfox'];
 	const anchor = hexToOklch(variant.windowsColor);
 	const reference = hexToOklch(tuning.neutralReference);
 	const neutralChromaScale = anchor.c / reference.c;
 	const saturation = variant.saturation ?? 1;
 	// Colder means rotating through cyan (200°), never through the warm reds.
 	const hue = pullHue(anchor.h, reference.h, variant.nordPull ?? 0, 200);
+	const backgroundLuminance = hexLuminance(editorBackground);
 
-	return (color, isChrome) => {
+	/** @type {number | undefined} luminance of the generated side bar, computed on first use */
+	let chromeLuminance;
+
+	/** @type {(color: string, role: string, isChrome: boolean, key?: string) => string} */
+	const shift = (color, role, isChrome, key) => {
 		const hex = color.slice(0, 7).toLowerCase();
-		const alpha = color.slice(7);
+		const roleHex = role.slice(0, 7).toLowerCase();
+		let alpha = color.slice(7);
 		const lch = hexToOklch(hex);
-		const isNeutral = lch.c < 0.05 || extraNeutrals.has(hex);
-		const isFrost = !isNeutral && lch.h >= 200 && lch.h <= 260;
+		const roleLch = hexToOklch(roleHex);
+		const isNeutral = roleLch.c < 0.05 || extraNeutrals.has(roleHex);
+		const isFrost = !isNeutral && roleLch.h >= 200 && roleLch.h <= 260;
 
+		// Neutrals and the UI accent take their chroma from Nordfox, so a light variant is as
+		// colorful as its dark sibling whatever its base. Syntax colors keep the base's own.
 		let shifted;
 		if (isNeutral) {
-			shifted = { l: lch.l, c: lch.c * neutralChromaScale, h: hue };
+			shifted = { l: lch.l, c: roleLch.c * neutralChromaScale * (variant.neutralSaturation ?? 1), h: hue };
 		} else if (isFrost && isChrome) {
-			shifted = { l: lch.l, c: lch.c * tuning.uiAccentChromaScale, h: hue };
+			shifted = { l: lch.l, c: roleLch.c * tuning.uiAccentChromaScale, h: hue };
 		} else if (isFrost) {
-			shifted = { l: lch.l, c: lch.c * tuning.syntaxChromaScale, h: pullHue(lch.h, hue, tuning.frostHuePull) };
+			// Rotate the way Nordfox's color does, so a blue just past the opposite side of the
+			// wheel from the earth tone still travels through cyan, not purple.
+			const via = shortArc(roleLch.h, hue) * shortArc(lch.h, hue) < 0 ? roleLch.h : undefined;
+			shifted = { l: lch.l, c: lch.c * base.syntaxChromaScale, h: pullHue(lch.h, hue, tuning.frostHuePull, via) };
 		} else {
-			shifted = { l: lch.l, c: lch.c * tuning.syntaxChromaScale, h: lch.h };
+			shifted = { l: lch.l, c: lch.c * base.syntaxChromaScale, h: lch.h };
 		}
-		return oklchToHex({ ...shifted, c: shifted.c * saturation }) + alpha;
+		shifted.c *= saturation;
+
+		if (base.mirror && lch.l > 0 && !(key && unmirroredColorKey.test(key))) {
+			const ratio = (hexLuminance(hex) + 0.05) / (backgroundLuminance + 0.05);
+			const paper = base.mirror.paper ** 3 + 0.05;
+			shifted.l = lightnessForLuminance(shifted, (ratio >= 1 ? paper / ratio : paper * ratio) - 0.05);
+		}
+		const raisedContrast = base.type === 'light' && key && raisedOnChromeKey.test(key) ? tuning.lightRaisedContrast[roleHex] : undefined;
+		if (raisedContrast) {
+			chromeLuminance ??= hexLuminance(shift(chromeBackground, tuning.chromeRole, true));
+			shifted.l = lightnessForLuminance(shifted, (chromeLuminance + 0.05) / raisedContrast - 0.05);
+		}
+		if (base.mirror && key && alpha && mirroredAlpha[key]) {
+			alpha = mirroredAlpha[key];
+		}
+		return oklchToHex(shifted) + alpha;
 	};
+	return shift;
 }
 
 const colorPattern = /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/;
 
 /**
- * @param {any} base
- * @param {{ id: string; label: string; windowsColor: string; saturation?: number }} variant
+ * @param {any} base the theme to recolor
+ * @param {any} roles Nordfox, which has the same structure as `base`
+ * @param {Variant} variant
  */
-function buildTheme(base, variant) {
-	const shift = createShifter(variant);
+function buildTheme(base, roles, variant) {
+	const shift = createShifter(variant, base.colors['editor.background'], base.colors['sideBar.background']);
 	/** @type {Map<string, string>} */
 	const mapping = new Map();
-	const map = (/** @type {string} */ color, /** @type {boolean} */ isChrome) => {
+	const map = (/** @type {string} */ color, /** @type {string} */ role, /** @type {boolean} */ isChrome, /** @type {string} */ key) => {
 		if (!colorPattern.test(color)) {
 			return color;
 		}
-		const result = shift(color, isChrome);
+		if (!colorPattern.test(role)) {
+			throw new Error(`${variant.id}: Nordfox has no color for ${key}`);
+		}
+		const result = shift(color, role, isChrome, key);
 		mapping.set(`${color.toLowerCase()}${isChrome ? '' : ' (syntax)'}`, result);
 		return result;
 	};
 
-	const colors = Object.fromEntries(Object.entries(base.colors).map(([key, value]) => [key, map(value, !semanticColorKey.test(key))]));
+	const colors = Object.fromEntries(Object.entries(base.colors).map(([key, value]) => [key, map(value, roles.colors[key], !semanticColorKey.test(key), key)]));
 
 	const semanticTokenColors = Object.fromEntries(Object.entries(base.semanticTokenColors).map(([key, value]) => {
+		const role = roles.semanticTokenColors[key];
 		if (typeof value === 'string') {
-			return [key, map(value, false)];
+			return [key, map(value, role, false, key)];
 		}
-		return [key, value.foreground ? { ...value, foreground: map(value.foreground, false) } : value];
+		return [key, value.foreground ? { ...value, foreground: map(value.foreground, role?.foreground, false, key) } : value];
 	}));
 
-	const tokenColors = base.tokenColors.map((/** @type {any} */ rule) => ({
+	const tokenColors = base.tokenColors.map((/** @type {any} */ rule, /** @type {number} */ i) => ({
 		...rule,
-		settings: Object.fromEntries(Object.entries(rule.settings).map(([key, value]) => [key, key === 'foreground' || key === 'background' ? map(value, false) : value])),
+		settings: Object.fromEntries(Object.entries(rule.settings).map(([key, value]) => [key, key === 'foreground' || key === 'background' ? map(value, roles.tokenColors[i]?.settings[key], false, `tokenColors[${i}]`) : value])),
 	}));
 
 	return {
 		theme: {
 			$schema: 'vscode://schemas/color-theme',
 			name: variant.label,
-			type: base.type,
+			type: bases[variant.base ?? 'nordfox'].type,
 			semanticHighlighting: base.semanticHighlighting,
 			semanticTokenColors,
 			colors,
@@ -198,11 +315,12 @@ function buildTheme(base, variant) {
 	};
 }
 
-const base = JSON.parse(readFileSync(new URL('src/nordfox-color-theme.json', root), 'utf8'));
+const read = (/** @type {string} */ file) => JSON.parse(readFileSync(new URL(file, root), 'utf8'));
+const roles = read(bases.nordfox.file);
 mkdirSync(new URL('themes/', root), { recursive: true });
 
 for (const variant of variants) {
-	const { theme, mapping } = buildTheme(base, variant);
+	const { theme, mapping } = buildTheme(read(bases[variant.base ?? 'nordfox'].file), roles, variant);
 	const file = `themes/erdfox-${variant.id}-color-theme.json`;
 	writeFileSync(new URL(file, root), JSON.stringify(theme, null, '\t') + '\n');
 	console.log(`${variant.label}: wrote ${file} (${mapping.size} colors mapped)`);

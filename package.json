@@ -1,7 +1,7 @@
 {
 	"name": "erdfox",
 	"displayName": "Erdfox",
-	"description": "Nordfox, but with earthen tones. Low-contrast dark themes in Sage and Desert.",
+	"description": "Nordfox, but with earthen tones. Low-contrast dark and light themes in Sage, Desert, Lichen and Limestone.",
 	"version": "0.1.0",
 	"publisher": "bojordan",
 	"author": "Bo Jordan",
@@ -17,10 +17,15 @@
 		"theme",
 		"color-theme",
 		"dark",
+		"light",
 		"low contrast",
 		"earth",
 		"sage",
 		"desert",
+		"lichen",
+		"limestone",
+		"dayfox",
+		"dawnfox",
 		"nordfox",
 		"nightfox"
 	],
@@ -73,6 +78,66 @@
 				"label": "Erdfox Desert Muted",
 				"uiTheme": "vs-dark",
 				"path": "./themes/erdfox-desert-muted-color-theme.json"
+			},
+			{
+				"label": "Erdfox Sage Light Mirror",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-sage-light-mirror-color-theme.json"
+			},
+			{
+				"label": "Erdfox Sage Light Dawn",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-sage-light-dawn-color-theme.json"
+			},
+			{
+				"label": "Erdfox Sage Light Day",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-sage-light-day-color-theme.json"
+			},
+			{
+				"label": "Erdfox Desert Light Mirror",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-desert-light-mirror-color-theme.json"
+			},
+			{
+				"label": "Erdfox Desert Light Dawn",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-desert-light-dawn-color-theme.json"
+			},
+			{
+				"label": "Erdfox Desert Light Day",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-desert-light-day-color-theme.json"
+			},
+			{
+				"label": "Erdfox Lichen Light Mirror",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-lichen-light-mirror-color-theme.json"
+			},
+			{
+				"label": "Erdfox Lichen Light Dawn",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-lichen-light-dawn-color-theme.json"
+			},
+			{
+				"label": "Erdfox Lichen Light Day",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-lichen-light-day-color-theme.json"
+			},
+			{
+				"label": "Erdfox Limestone Light Mirror",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-limestone-light-mirror-color-theme.json"
+			},
+			{
+				"label": "Erdfox Limestone Light Dawn",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-limestone-light-dawn-color-theme.json"
+			},
+			{
+				"label": "Erdfox Limestone Light Day",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-limestone-light-day-color-theme.json"
 			}
 		]
 	}
