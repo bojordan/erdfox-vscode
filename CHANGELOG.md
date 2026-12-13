@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- The Agents window's chat input stands out from the chat in dark themes and keeps a visible accent border while you type.
+
 ## 0.2.0
 
 - Light themes in four earth tones: Sage, Desert, Lichen (a grayer, warmer Sage) and Limestone (a grayer, cooler Desert).

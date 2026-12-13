@@ -98,6 +98,19 @@ const semanticColorKey = /^(terminal\.ansi|charts\.|gitDecoration\.|editorBracke
 // these are set to a fixed contrast below the side bar instead.
 const raisedOnChromeKey = /^(list\.(activeSelection|inactiveSelection|focus|hover)Background|listFilterWidget\.background|quickInputList\.focusBackground|menu(bar)?\.selectionBackground|editorSuggestWidget\.selectedBackground|peekViewResult\.selectionBackground|statusBarItem\.prominent(Hover)?Background|button\.secondaryBackground)$/;
 
+/**
+ * Workbench colors newer than Nightfox, each copied from a generated color, keyed by theme type.
+ * Nordfox's `focusBorder` is transparent and its `input.background` is the side bar color. In
+ * dark themes the side bar color is also the Agents window's chat background, so the chat input
+ * vanished while focused. Light themes put that chat on the editor color, so the input's darker
+ * background already sets it apart.
+ * @type {Record<'dark' | 'light', Record<string, string>>}
+ */
+const derivedColors = {
+	dark: { 'agentsChatInput.background': 'editor.background', 'agentsChatInput.focusBorder': 'inputOption.activeBorder' },
+	light: { 'agentsChatInput.focusBorder': 'inputOption.activeBorder' },
+};
+
 // Mirrored themes leave the terminal's blacks and whites alone, as Nightfox's light themes do.
 const unmirroredColorKey = /^terminal\.ansi(Bright)?(Black|White)$/;
 
@@ -289,6 +302,10 @@ function buildTheme(base, roles, variant) {
 	};
 
 	const colors = Object.fromEntries(Object.entries(base.colors).map(([key, value]) => [key, map(value, roles.colors[key], !semanticColorKey.test(key), key)]));
+	const type = bases[variant.base ?? 'nordfox'].type;
+	for (const [key, source] of Object.entries(derivedColors[type])) {
+		colors[key] = colors[source];
+	}
 
 	const semanticTokenColors = Object.fromEntries(Object.entries(base.semanticTokenColors).map(([key, value]) => {
 		const role = roles.semanticTokenColors[key];
