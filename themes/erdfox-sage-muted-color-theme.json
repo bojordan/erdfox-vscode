@@ -387,7 +387,7 @@
 		"welcomePage.progress.foreground": "#90a29f",
 		"walkThrough.embeddedEditorBackground": "#262828",
 		"agentsChatInput.background": "#323534",
-		"agentsChatInput.focusBorder": "#90a29f"
+		"agentsChatInput.focusBorder": "#a7918a"
 	},
 	"tokenColors": [
 		{

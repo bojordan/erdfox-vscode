@@ -386,7 +386,7 @@
 		"welcomePage.tileHoverBackground": "#d7dad5",
 		"welcomePage.progress.foreground": "#5b704c",
 		"walkThrough.embeddedEditorBackground": "#d9dcd8",
-		"agentsChatInput.focusBorder": "#5b704c"
+		"agentsChatInput.focusBorder": "#a4614b"
 	},
 	"tokenColors": [
 		{

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- The Agents window's focused chat input border matches each theme's contrasting inline-code syntax color.
+
 ## 0.2.1
 
 - The Agents window's chat input stands out from the chat in dark themes and keeps a visible accent border while you type.

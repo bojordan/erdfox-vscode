@@ -107,8 +107,8 @@ const raisedOnChromeKey = /^(list\.(activeSelection|inactiveSelection|focus|hove
  * @type {Record<'dark' | 'light', Record<string, string>>}
  */
 const derivedColors = {
-	dark: { 'agentsChatInput.background': 'editor.background', 'agentsChatInput.focusBorder': 'inputOption.activeBorder' },
-	light: { 'agentsChatInput.focusBorder': 'inputOption.activeBorder' },
+	dark: { 'agentsChatInput.background': 'editor.background', 'agentsChatInput.focusBorder': 'textPreformat.foreground' },
+	light: { 'agentsChatInput.focusBorder': 'textPreformat.foreground' },
 };
 
 // Mirrored themes leave the terminal's blacks and whites alone, as Nightfox's light themes do.
