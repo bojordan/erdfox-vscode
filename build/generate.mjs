@@ -32,6 +32,26 @@ const bases = {
 };
 
 /**
+ * Syntax color families, by the OKLCH hue of their Nordfox color. A base color belongs to the
+ * family nearest the hue of Nordfox's color under the same key.
+ * @typedef {'red' | 'orange' | 'yellow' | 'green' | 'cyan' | 'blue' | 'magenta'} Family
+ * @type {Record<Family, number>}
+ */
+const families = { red: 15, orange: 39, yellow: 84, green: 131, cyan: 217, blue: 249, magenta: 330 };
+
+/**
+ * Colors whose hues a variant can take for its syntax families. Only hue is taken from them;
+ * lightness and chroma still come from the base, so contrast and Erdfox's muting are unchanged.
+ * A family left out takes a hue between the nearest families the palette gives.
+ * @type {Record<string, Partial<Record<Family, string>>>}
+ */
+const palettes = {
+	// Drop + Matt3o MT3 Susuwatari keycaps, sampled from a photo: legend colors of Esc (red),
+	// the alphas (cream), Shift (green) and Ctrl (a powder blue, Nordfox's cyan role).
+	susuwatari: { red: '#d38e8c', yellow: '#edefdc', green: '#b9d1ad', cyan: '#afd6e3' },
+};
+
+/**
  * Each variant is anchored to a Windows accent color. Optional knobs:
  * - `base` names the entry of `bases` to build from (default `nordfox`).
  * - `saturation` multiplies the final chroma of every color (default 1).
@@ -40,7 +60,10 @@ const bases = {
  * - `nordPull` rotates the anchor hue this fraction of the way back toward Nordfox's
  *   blue-gray (default 0), making the variant colder. A negative value rotates away from
  *   it, making the variant warmer.
- * @typedef {{ id: string; label: string; windowsColor: string; base?: string; saturation?: number; neutralSaturation?: number; nordPull?: number }} Variant
+ * - `palette` names the entry of `palettes` that sets the hue of each syntax and status
+ *   color family. Without one, syntax colors keep the base's hues.
+ * - `accent` names the palette family whose hue the UI accent takes (default: the anchor's).
+ * @typedef {{ id: string; label: string; windowsColor: string; base?: string; saturation?: number; neutralSaturation?: number; nordPull?: number; palette?: string; accent?: Family }} Variant
  * @type {Variant[]}
  */
 const variants = [
@@ -55,6 +78,9 @@ const variants = [
 	// nudged toward the other's: Sage warmer, Desert cooler.
 	{ id: 'lichen', label: 'Erdfox Lichen', windowsColor: '#525e54', neutralSaturation: 0.6, nordPull: -0.15 },
 	{ id: 'limestone', label: 'Erdfox Limestone', windowsColor: '#7e735f', neutralSaturation: 0.6, nordPull: 0.1 },
+	// Slate: the Susuwatari keycaps' gray alphas for surfaces, their legend colors in syntax, and
+	// their powder-blue Ctrl and Alt legends for the UI accent.
+	{ id: 'slate', label: 'Erdfox Slate', windowsColor: '#898d96', palette: 'susuwatari', accent: 'cyan' },
 	// Light themes: one per light base for each earth tone.
 	{ id: 'sage-light-mirror', label: 'Erdfox Sage Light Mirror', windowsColor: '#525e54', base: 'mirror' },
 	{ id: 'sage-light-dawn', label: 'Erdfox Sage Light Dawn', windowsColor: '#525e54', base: 'dawnfox' },
@@ -68,6 +94,9 @@ const variants = [
 	{ id: 'limestone-light-mirror', label: 'Erdfox Limestone Light Mirror', windowsColor: '#7e735f', base: 'mirror', neutralSaturation: 0.6, nordPull: 0.1 },
 	{ id: 'limestone-light-dawn', label: 'Erdfox Limestone Light Dawn', windowsColor: '#7e735f', base: 'dawnfox', neutralSaturation: 0.6, nordPull: 0.1 },
 	{ id: 'limestone-light-day', label: 'Erdfox Limestone Light Day', windowsColor: '#7e735f', base: 'dayfox', neutralSaturation: 0.6, nordPull: 0.1 },
+	{ id: 'slate-light-mirror', label: 'Erdfox Slate Light Mirror', windowsColor: '#898d96', base: 'mirror', palette: 'susuwatari', accent: 'cyan' },
+	{ id: 'slate-light-dawn', label: 'Erdfox Slate Light Dawn', windowsColor: '#898d96', base: 'dawnfox', palette: 'susuwatari', accent: 'cyan' },
+	{ id: 'slate-light-day', label: 'Erdfox Slate Light Day', windowsColor: '#898d96', base: 'dayfox', palette: 'susuwatari', accent: 'cyan' },
 ];
 
 const tuning = {
@@ -213,6 +242,32 @@ function pullHue(h, target, amount, via) {
 
 // #endregion
 
+/** The family whose Nordfox hue is nearest. @param {number} h */
+const familyOf = h => /** @type {Family} */ (Object.entries(families).reduce((best, [family, center]) => Math.abs(shortArc(h, center)) < Math.abs(shortArc(h, best[1])) ? [family, center] : best)[0]);
+
+/**
+ * The hue of every family: a palette color's own hue, or for a family the palette leaves out,
+ * the hue that far along the arc between the nearest families it does give.
+ * @param {Partial<Record<Family, string>>} palette @returns {Record<Family, number>}
+ */
+function resolvePalette(palette) {
+	const order = /** @type {Family[]} */ (Object.keys(families));
+	const given = order.map(family => palette[family] ? hexToOklch(/** @type {string} */ (palette[family])).h : undefined);
+	if (!given.some(h => h !== undefined)) {
+		throw new Error('A palette needs at least one color');
+	}
+	const at = (/** @type {number} */ i) => given[(i + order.length) % order.length];
+	return /** @type {Record<Family, number>} */ (Object.fromEntries(order.map((family, i) => {
+		if (given[i] !== undefined) {
+			return [family, given[i]];
+		}
+		let prev = 1, next = 1;
+		while (at(i - prev) === undefined) { prev++; }
+		while (at(i + next) === undefined) { next++; }
+		return [family, pullHue(/** @type {number} */ (at(i - prev)), /** @type {number} */ (at(i + next)), prev / (prev + next))];
+	})));
+}
+
 /**
  * @param {Variant} variant
  * @param {string} editorBackground the base's `editor.background`
@@ -229,6 +284,8 @@ function createShifter(variant, editorBackground, chromeBackground) {
 	// Colder means rotating through cyan (200°), never through the warm reds.
 	const hue = pullHue(anchor.h, reference.h, variant.nordPull ?? 0, 200);
 	const backgroundLuminance = hexLuminance(editorBackground);
+	const paletteHues = variant.palette ? resolvePalette(palettes[variant.palette]) : undefined;
+	const accentHue = variant.accent && paletteHues ? paletteHues[variant.accent] : hue;
 
 	/** @type {number | undefined} luminance of the generated side bar, computed on first use */
 	let chromeLuminance;
@@ -249,7 +306,9 @@ function createShifter(variant, editorBackground, chromeBackground) {
 		if (isNeutral) {
 			shifted = { l: lch.l, c: roleLch.c * neutralChromaScale * (variant.neutralSaturation ?? 1), h: hue };
 		} else if (isFrost && isChrome) {
-			shifted = { l: lch.l, c: roleLch.c * tuning.uiAccentChromaScale, h: hue };
+			shifted = { l: lch.l, c: roleLch.c * tuning.uiAccentChromaScale, h: accentHue };
+		} else if (paletteHues) {
+			shifted = { l: lch.l, c: lch.c * base.syntaxChromaScale, h: paletteHues[familyOf(roleLch.h)] };
 		} else if (isFrost) {
 			// Rotate the way Nordfox's color does, so a blue just past the opposite side of the
 			// wheel from the earth tone still travels through cyan, not purple.

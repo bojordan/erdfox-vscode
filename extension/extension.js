@@ -12,6 +12,7 @@ const toneDescriptions = {
 	Desert: 'Warm taupe with a tan accent',
 	Lichen: 'A grayer, warmer Sage',
 	Limestone: 'A grayer, cooler Desert',
+	Slate: 'Cool charcoal with a powder-blue accent',
 };
 
 // Keyed by what follows "Erdfox <Tone>" in a theme's label.

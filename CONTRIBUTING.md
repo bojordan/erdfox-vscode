@@ -7,6 +7,7 @@ The themes are generated from Nordfox by [build/generate.mjs](build/generate.mjs
 - **Neutrals** (backgrounds, borders, text, comments) rotate to the variant's hue. Their chroma is scaled so Nordfox's mid-tone neutral matches the Windows accent color's saturation.
 - **The UI accent** (buttons, badges, active borders, links) becomes the variant's hue.
 - **Syntax and status colors** keep their hue so errors stay red and added lines stay green. They are muted slightly, and Nordfox's blues are pulled partway toward the earth tone.
+- **Palettes** replace that last rule for a variant that sets `palette`. Each syntax color takes the hue of its family (red, orange, yellow, green, cyan, blue or magenta, by the hue of Nordfox's color) from the palette, still keeping its lightness and muted chroma. A family the palette leaves out takes the hue between its neighbors. `accent` gives the UI accent a palette family's hue instead of the variant's. Slate uses the `susuwatari` palette, sampled from a keycap set.
 - **Muted variants** then scale down the chroma of every color, so they keep the same contrast with less color. A variant can also pull its hue back toward Nordfox's blue-gray (`nordPull`) for a colder look.
 
 The knobs live in the `tuning` object at the top of the generator, and new variants are one line in its `variants` list.
