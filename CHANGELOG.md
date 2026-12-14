@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- **Erdfox: Choose Color Theme...** picks an earth tone first, then one of its dark and light variants, previewing each as you go.
+
 ## 0.2.2
 
 - The Agents window's focused chat input border matches each theme's contrasting inline-code syntax color.

@@ -13,6 +13,11 @@
 	"categories": [
 		"Themes"
 	],
+	"main": "./extension/extension.js",
+	"browser": "./extension/extension.js",
+	"activationEvents": [
+		"onCommand:erdfox.chooseColorTheme"
+	],
 	"keywords": [
 		"theme",
 		"color-theme",
@@ -48,6 +53,13 @@
 		"package": "npx --yes @vscode/vsce package"
 	},
 	"contributes": {
+		"commands": [
+			{
+				"command": "erdfox.chooseColorTheme",
+				"title": "Choose Color Theme...",
+				"category": "Erdfox"
+			}
+		],
 		"themes": [
 			{
 				"label": "Erdfox Sage",
