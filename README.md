@@ -16,7 +16,7 @@ Erdfox is a family of low-contrast dark and light themes for VS Code. The dark t
 - search for **Erdfox** in the Extensions view (`Ctrl+Shift+X`), or
 - run `code --install-extension bojordan.erdfox`.
 
-Then pick a theme with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`).
+Then pick a theme with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`), or run **Erdfox: Choose Color Theme...** from the Command Palette to pick an earth tone first and then one of its dark and light variants. Both preview the highlighted theme as you move through the list.
 
 ## Dark themes
 
