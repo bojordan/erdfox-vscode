@@ -37,6 +37,8 @@ Press **F5** in VS Code to open an Extension Development Host with the themes lo
 
 Don't edit `themes/*.json` by hand; they are overwritten by `npm run build`. Change the generator instead.
 
+The **Erdfox: Choose Color Theme...** command lives in [extension/extension.js](extension/extension.js), plain JavaScript with no build step that uses only the VS Code API (it is both the `main` and `browser` entry point). It builds its two levels from the theme labels in `package.json` (`Erdfox <Tone> [<Variant>]`), so a new variant appears in it automatically; give the variant a description in `variantDescriptions`, and a new tone one in `toneDescriptions`.
+
 ## Releasing
 
 Publishing to the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=bojordan.erdfox) is automated by [.github/workflows/publish.yml](.github/workflows/publish.yml):

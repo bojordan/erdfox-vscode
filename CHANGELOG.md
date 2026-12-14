@@ -2,6 +2,7 @@
 
 ## 0.3.0
 
+- **Erdfox: Choose Color Theme...** picks an earth tone first, then one of its dark and light variants, previewing each as you go.
 - Erdfox Slate: a cool charcoal tone with a powder-blue UI accent and its own muted rose, sage, cream and powder-blue syntax palette, sampled from the Drop + Matt3o MT3 Susuwatari keycaps. It comes as a dark theme and in the Mirror, Dawn and Day light styles.
 
 ## 0.2.2
