@@ -1,7 +1,7 @@
 {
 	"name": "erdfox",
 	"displayName": "Erdfox",
-	"description": "Nordfox, but with earthen tones. Low-contrast dark and light themes in Sage, Desert, Lichen and Limestone.",
+	"description": "Nordfox, but with earthen tones. Low-contrast dark and light themes in Sage, Desert, Lichen, Limestone and Slate.",
 	"version": "0.1.0",
 	"publisher": "bojordan",
 	"author": "Bo Jordan",
@@ -24,6 +24,7 @@
 		"desert",
 		"lichen",
 		"limestone",
+		"slate",
 		"dayfox",
 		"dawnfox",
 		"nordfox",
@@ -90,6 +91,11 @@
 				"path": "./themes/erdfox-limestone-color-theme.json"
 			},
 			{
+				"label": "Erdfox Slate",
+				"uiTheme": "vs-dark",
+				"path": "./themes/erdfox-slate-color-theme.json"
+			},
+			{
 				"label": "Erdfox Sage Light Mirror",
 				"uiTheme": "vs",
 				"path": "./themes/erdfox-sage-light-mirror-color-theme.json"
@@ -148,6 +154,21 @@
 				"label": "Erdfox Limestone Light Day",
 				"uiTheme": "vs",
 				"path": "./themes/erdfox-limestone-light-day-color-theme.json"
+			},
+			{
+				"label": "Erdfox Slate Light Mirror",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-slate-light-mirror-color-theme.json"
+			},
+			{
+				"label": "Erdfox Slate Light Dawn",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-slate-light-dawn-color-theme.json"
+			},
+			{
+				"label": "Erdfox Slate Light Day",
+				"uiTheme": "vs",
+				"path": "./themes/erdfox-slate-light-day-color-theme.json"
 			}
 		]
 	}

@@ -20,7 +20,7 @@ Then pick a theme with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`).
 
 ## Dark themes
 
-Sage and Desert each come in three strengths. **Cool** and **Muted** shift the tone back toward Nordfox and lower its saturation. **Lichen** and **Limestone** are grayer takes on Sage and Desert that match the light themes of the same name. Contrast is identical across all eight.
+Sage and Desert each come in three strengths. **Cool** and **Muted** shift the tone back toward Nordfox and lower its saturation. **Lichen** and **Limestone** are grayer takes on Sage and Desert that match the light themes of the same name. **Slate** is a cool charcoal with its own muted syntax palette. Contrast is identical across all nine.
 
 | Sage | Desert |
 | --- | --- |
@@ -28,6 +28,7 @@ Sage and Desert each come in three strengths. **Cool** and **Muted** shift the t
 | **Erdfox Sage Cool**<br>![Erdfox Sage Cool](images/screenshots/erdfox-sage-cool.png) | **Erdfox Desert Cool**<br>![Erdfox Desert Cool](images/screenshots/erdfox-desert-cool.png) |
 | **Erdfox Sage Muted**<br>![Erdfox Sage Muted](images/screenshots/erdfox-sage-muted.png) | **Erdfox Desert Muted**<br>![Erdfox Desert Muted](images/screenshots/erdfox-desert-muted.png) |
 | **Erdfox Lichen**<br>![Erdfox Lichen](images/screenshots/erdfox-lichen.png) | **Erdfox Limestone**<br>![Erdfox Limestone](images/screenshots/erdfox-limestone.png) |
+| **Erdfox Slate**<br>![Erdfox Slate](images/screenshots/erdfox-slate.png) | |
 
 | Theme | Based on | Character |
 | --- | --- | --- |
@@ -39,10 +40,11 @@ Sage and Desert each come in three strengths. **Cool** and **Muted** shift the t
 | **Erdfox Desert Muted** | Erdfox Desert at 35% saturation, hue pulled 15% back toward Nordfox | Cool khaki-gray surfaces; softer syntax colors |
 | **Erdfox Lichen** | Erdfox Sage with surfaces and text at 60% saturation, hue pushed 15% away from Nordfox | Warm gray-green surfaces with an olive-green UI accent; full-strength syntax colors |
 | **Erdfox Limestone** | Erdfox Desert with surfaces and text at 60% saturation, hue pulled 10% back toward Nordfox | Gray-khaki surfaces with a khaki UI accent; full-strength syntax colors |
+| **Erdfox Slate** | The gray alphas of the Drop + Matt3o MT3 Susuwatari keycaps (`#898d96`), with syntax hues from their legends | Cool charcoal surfaces with a powder-blue UI accent; rose, sage, cream and powder-blue syntax colors |
 
 ## Light themes
 
-Four earth tones, each in three styles. The styles differ in where their lightness and syntax colors come from:
+Five earth tones, each in three styles. The styles differ in where their lightness and syntax colors come from:
 
 | Style | Built from | Character |
 | --- | --- | --- |
@@ -56,6 +58,7 @@ Four earth tones, each in three styles. The styles differ in where their lightne
 | **Desert** | ![Erdfox Desert Light Mirror](images/screenshots/erdfox-desert-light-mirror.png) | ![Erdfox Desert Light Dawn](images/screenshots/erdfox-desert-light-dawn.png) | ![Erdfox Desert Light Day](images/screenshots/erdfox-desert-light-day.png) |
 | **Lichen** | ![Erdfox Lichen Light Mirror](images/screenshots/erdfox-lichen-light-mirror.png) | ![Erdfox Lichen Light Dawn](images/screenshots/erdfox-lichen-light-dawn.png) | ![Erdfox Lichen Light Day](images/screenshots/erdfox-lichen-light-day.png) |
 | **Limestone** | ![Erdfox Limestone Light Mirror](images/screenshots/erdfox-limestone-light-mirror.png) | ![Erdfox Limestone Light Dawn](images/screenshots/erdfox-limestone-light-dawn.png) | ![Erdfox Limestone Light Day](images/screenshots/erdfox-limestone-light-day.png) |
+| **Slate** | ![Erdfox Slate Light Mirror](images/screenshots/erdfox-slate-light-mirror.png) | ![Erdfox Slate Light Dawn](images/screenshots/erdfox-slate-light-dawn.png) | ![Erdfox Slate Light Day](images/screenshots/erdfox-slate-light-day.png) |
 
 | Tone | Themes | Character |
 | --- | --- | --- |
@@ -63,6 +66,7 @@ Four earth tones, each in three styles. The styles differ in where their lightne
 | **Desert** | Erdfox Desert Light Mirror, Dawn, Day | Warm parchment paper with a tan UI accent |
 | **Lichen** | Erdfox Lichen Light Mirror, Dawn, Day | Sage with grayer surfaces and a slightly warmer hue; olive-green UI accent |
 | **Limestone** | Erdfox Limestone Light Mirror, Dawn, Day | Desert with grayer surfaces and a slightly cooler hue; khaki UI accent |
+| **Slate** | Erdfox Slate Light Mirror, Dawn, Day | Cool gray paper with a deep teal UI accent and Slate's syntax palette |
 
 ## Customizing
 
