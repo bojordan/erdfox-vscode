@@ -1,6 +1,6 @@
 {
 	"$schema": "vscode://schemas/color-theme",
-	"name": "Erdfox Limestone Light Mirror",
+	"name": "Erdfox Limestone Light Soft",
 	"type": "light",
 	"semanticHighlighting": true,
 	"semanticTokenColors": {

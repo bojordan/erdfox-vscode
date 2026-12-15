@@ -28,6 +28,7 @@ const bases = {
 	nordfox: { file: 'src/nordfox-color-theme.json', type: 'dark', syntaxChromaScale: 0.85 },
 	mirror: { file: 'src/nordfox-color-theme.json', type: 'light', syntaxChromaScale: 1, mirror: { paper: 0.945 } },
 	dayfox: { file: 'src/dayfox-color-theme.json', type: 'light', syntaxChromaScale: 0.7 },
+	// No shipped variant uses Dawnfox; it stays available for experiments.
 	dawnfox: { file: 'src/dawnfox-color-theme.json', type: 'light', syntaxChromaScale: 0.85 },
 };
 
@@ -68,11 +69,9 @@ const palettes = {
  */
 const variants = [
 	{ id: 'sage', label: 'Erdfox Sage', windowsColor: '#525e54' },
-	{ id: 'sage-cool', label: 'Erdfox Sage Cool', windowsColor: '#525e54', saturation: 0.7, nordPull: 0.3 },
 	{ id: 'sage-muted', label: 'Erdfox Sage Muted', windowsColor: '#525e54', saturation: 0.35, nordPull: 0.3 },
 	{ id: 'desert', label: 'Erdfox Desert', windowsColor: '#7e735f' },
 	// Desert sits opposite Nordfox on the hue wheel, so a smaller pull already cools it to khaki.
-	{ id: 'desert-cool', label: 'Erdfox Desert Cool', windowsColor: '#7e735f', saturation: 0.7, nordPull: 0.15 },
 	{ id: 'desert-muted', label: 'Erdfox Desert Muted', windowsColor: '#7e735f', saturation: 0.35, nordPull: 0.15 },
 	// Lichen and Limestone are Sage and Desert with grayer surfaces and text, and each hue
 	// nudged toward the other's: Sage warmer, Desert cooler.
@@ -81,22 +80,17 @@ const variants = [
 	// Slate: the Susuwatari keycaps' gray alphas for surfaces, their legend colors in syntax, and
 	// their powder-blue Ctrl and Alt legends for the UI accent.
 	{ id: 'slate', label: 'Erdfox Slate', windowsColor: '#898d96', palette: 'susuwatari', accent: 'cyan' },
-	// Light themes: one per light base for each earth tone.
-	{ id: 'sage-light-mirror', label: 'Erdfox Sage Light Mirror', windowsColor: '#525e54', base: 'mirror' },
-	{ id: 'sage-light-dawn', label: 'Erdfox Sage Light Dawn', windowsColor: '#525e54', base: 'dawnfox' },
-	{ id: 'sage-light-day', label: 'Erdfox Sage Light Day', windowsColor: '#525e54', base: 'dayfox' },
-	{ id: 'desert-light-mirror', label: 'Erdfox Desert Light Mirror', windowsColor: '#7e735f', base: 'mirror' },
-	{ id: 'desert-light-dawn', label: 'Erdfox Desert Light Dawn', windowsColor: '#7e735f', base: 'dawnfox' },
-	{ id: 'desert-light-day', label: 'Erdfox Desert Light Day', windowsColor: '#7e735f', base: 'dayfox' },
-	{ id: 'lichen-light-mirror', label: 'Erdfox Lichen Light Mirror', windowsColor: '#525e54', base: 'mirror', neutralSaturation: 0.6, nordPull: -0.15 },
-	{ id: 'lichen-light-dawn', label: 'Erdfox Lichen Light Dawn', windowsColor: '#525e54', base: 'dawnfox', neutralSaturation: 0.6, nordPull: -0.15 },
-	{ id: 'lichen-light-day', label: 'Erdfox Lichen Light Day', windowsColor: '#525e54', base: 'dayfox', neutralSaturation: 0.6, nordPull: -0.15 },
-	{ id: 'limestone-light-mirror', label: 'Erdfox Limestone Light Mirror', windowsColor: '#7e735f', base: 'mirror', neutralSaturation: 0.6, nordPull: 0.1 },
-	{ id: 'limestone-light-dawn', label: 'Erdfox Limestone Light Dawn', windowsColor: '#7e735f', base: 'dawnfox', neutralSaturation: 0.6, nordPull: 0.1 },
-	{ id: 'limestone-light-day', label: 'Erdfox Limestone Light Day', windowsColor: '#7e735f', base: 'dayfox', neutralSaturation: 0.6, nordPull: 0.1 },
-	{ id: 'slate-light-mirror', label: 'Erdfox Slate Light Mirror', windowsColor: '#898d96', base: 'mirror', palette: 'susuwatari', accent: 'cyan' },
-	{ id: 'slate-light-dawn', label: 'Erdfox Slate Light Dawn', windowsColor: '#898d96', base: 'dawnfox', palette: 'susuwatari', accent: 'cyan' },
-	{ id: 'slate-light-day', label: 'Erdfox Slate Light Day', windowsColor: '#898d96', base: 'dayfox', palette: 'susuwatari', accent: 'cyan' },
+	// Light themes: each earth tone on Dayfox (Light) and on the mirrored Nordfox base (Light Soft).
+	{ id: 'sage-light', label: 'Erdfox Sage Light', windowsColor: '#525e54', base: 'dayfox' },
+	{ id: 'sage-light-soft', label: 'Erdfox Sage Light Soft', windowsColor: '#525e54', base: 'mirror' },
+	{ id: 'desert-light', label: 'Erdfox Desert Light', windowsColor: '#7e735f', base: 'dayfox' },
+	{ id: 'desert-light-soft', label: 'Erdfox Desert Light Soft', windowsColor: '#7e735f', base: 'mirror' },
+	{ id: 'lichen-light', label: 'Erdfox Lichen Light', windowsColor: '#525e54', base: 'dayfox', neutralSaturation: 0.6, nordPull: -0.15 },
+	{ id: 'lichen-light-soft', label: 'Erdfox Lichen Light Soft', windowsColor: '#525e54', base: 'mirror', neutralSaturation: 0.6, nordPull: -0.15 },
+	{ id: 'limestone-light', label: 'Erdfox Limestone Light', windowsColor: '#7e735f', base: 'dayfox', neutralSaturation: 0.6, nordPull: 0.1 },
+	{ id: 'limestone-light-soft', label: 'Erdfox Limestone Light Soft', windowsColor: '#7e735f', base: 'mirror', neutralSaturation: 0.6, nordPull: 0.1 },
+	{ id: 'slate-light', label: 'Erdfox Slate Light', windowsColor: '#898d96', base: 'dayfox', palette: 'susuwatari', accent: 'cyan' },
+	{ id: 'slate-light-soft', label: 'Erdfox Slate Light Soft', windowsColor: '#898d96', base: 'mirror', palette: 'susuwatari', accent: 'cyan' },
 ];
 
 const tuning = {

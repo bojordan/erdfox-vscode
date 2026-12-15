@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- Light themes come in two styles instead of three: **Light Day** is renamed **Light**, **Light Mirror** is renamed **Light Soft**, and the Light Dawn themes are removed. Their colors are unchanged. If you used a renamed theme, select it again under its new name.
+- Removed Erdfox Sage Cool and Erdfox Desert Cool as the dark themes are consolidated. Erdfox Sage Muted and Erdfox Desert Muted remain for a cooler, less saturated look.
+
 ## 0.3.0
 
 - **Erdfox: Choose Color Theme...** picks an earth tone first, then one of its dark and light variants, previewing each as you go.

@@ -1,7 +1,7 @@
 {
 	"name": "erdfox",
 	"displayName": "Erdfox",
-	"description": "Nordfox, but with earthen tones. Low-contrast dark and light themes in Sage, Desert, Lichen, Limestone and Slate.",
+	"description": "Nordfox, but with earthen tones. Muted, earthy dark and light themes in Sage, Desert, Lichen, Limestone and Slate.",
 	"version": "0.1.0",
 	"publisher": "bojordan",
 	"author": "Bo Jordan",
@@ -23,6 +23,7 @@
 		"color-theme",
 		"dark",
 		"light",
+		"muted",
 		"low contrast",
 		"earth",
 		"sage",
@@ -31,7 +32,6 @@
 		"limestone",
 		"slate",
 		"dayfox",
-		"dawnfox",
 		"nordfox",
 		"nightfox"
 	],
@@ -68,11 +68,6 @@
 				"path": "./themes/erdfox-sage-color-theme.json"
 			},
 			{
-				"label": "Erdfox Sage Cool",
-				"uiTheme": "vs-dark",
-				"path": "./themes/erdfox-sage-cool-color-theme.json"
-			},
-			{
 				"label": "Erdfox Sage Muted",
 				"uiTheme": "vs-dark",
 				"path": "./themes/erdfox-sage-muted-color-theme.json"
@@ -81,11 +76,6 @@
 				"label": "Erdfox Desert",
 				"uiTheme": "vs-dark",
 				"path": "./themes/erdfox-desert-color-theme.json"
-			},
-			{
-				"label": "Erdfox Desert Cool",
-				"uiTheme": "vs-dark",
-				"path": "./themes/erdfox-desert-cool-color-theme.json"
 			},
 			{
 				"label": "Erdfox Desert Muted",
@@ -108,79 +98,54 @@
 				"path": "./themes/erdfox-slate-color-theme.json"
 			},
 			{
-				"label": "Erdfox Sage Light Mirror",
+				"label": "Erdfox Sage Light",
 				"uiTheme": "vs",
-				"path": "./themes/erdfox-sage-light-mirror-color-theme.json"
+				"path": "./themes/erdfox-sage-light-color-theme.json"
 			},
 			{
-				"label": "Erdfox Sage Light Dawn",
+				"label": "Erdfox Sage Light Soft",
 				"uiTheme": "vs",
-				"path": "./themes/erdfox-sage-light-dawn-color-theme.json"
+				"path": "./themes/erdfox-sage-light-soft-color-theme.json"
 			},
 			{
-				"label": "Erdfox Sage Light Day",
+				"label": "Erdfox Desert Light",
 				"uiTheme": "vs",
-				"path": "./themes/erdfox-sage-light-day-color-theme.json"
+				"path": "./themes/erdfox-desert-light-color-theme.json"
 			},
 			{
-				"label": "Erdfox Desert Light Mirror",
+				"label": "Erdfox Desert Light Soft",
 				"uiTheme": "vs",
-				"path": "./themes/erdfox-desert-light-mirror-color-theme.json"
+				"path": "./themes/erdfox-desert-light-soft-color-theme.json"
 			},
 			{
-				"label": "Erdfox Desert Light Dawn",
+				"label": "Erdfox Lichen Light",
 				"uiTheme": "vs",
-				"path": "./themes/erdfox-desert-light-dawn-color-theme.json"
+				"path": "./themes/erdfox-lichen-light-color-theme.json"
 			},
 			{
-				"label": "Erdfox Desert Light Day",
+				"label": "Erdfox Lichen Light Soft",
 				"uiTheme": "vs",
-				"path": "./themes/erdfox-desert-light-day-color-theme.json"
+				"path": "./themes/erdfox-lichen-light-soft-color-theme.json"
 			},
 			{
-				"label": "Erdfox Lichen Light Mirror",
+				"label": "Erdfox Limestone Light",
 				"uiTheme": "vs",
-				"path": "./themes/erdfox-lichen-light-mirror-color-theme.json"
+				"path": "./themes/erdfox-limestone-light-color-theme.json"
 			},
 			{
-				"label": "Erdfox Lichen Light Dawn",
+				"label": "Erdfox Limestone Light Soft",
 				"uiTheme": "vs",
-				"path": "./themes/erdfox-lichen-light-dawn-color-theme.json"
+				"path": "./themes/erdfox-limestone-light-soft-color-theme.json"
 			},
 			{
-				"label": "Erdfox Lichen Light Day",
+				"label": "Erdfox Slate Light",
 				"uiTheme": "vs",
-				"path": "./themes/erdfox-lichen-light-day-color-theme.json"
+				"path": "./themes/erdfox-slate-light-color-theme.json"
 			},
 			{
-				"label": "Erdfox Limestone Light Mirror",
+				"label": "Erdfox Slate Light Soft",
 				"uiTheme": "vs",
-				"path": "./themes/erdfox-limestone-light-mirror-color-theme.json"
-			},
-			{
-				"label": "Erdfox Limestone Light Dawn",
-				"uiTheme": "vs",
-				"path": "./themes/erdfox-limestone-light-dawn-color-theme.json"
-			},
-			{
-				"label": "Erdfox Limestone Light Day",
-				"uiTheme": "vs",
-				"path": "./themes/erdfox-limestone-light-day-color-theme.json"
-			},
-			{
-				"label": "Erdfox Slate Light Mirror",
-				"uiTheme": "vs",
-				"path": "./themes/erdfox-slate-light-mirror-color-theme.json"
-			},
-			{
-				"label": "Erdfox Slate Light Dawn",
-				"uiTheme": "vs",
-				"path": "./themes/erdfox-slate-light-dawn-color-theme.json"
-			},
-			{
-				"label": "Erdfox Slate Light Day",
-				"uiTheme": "vs",
-				"path": "./themes/erdfox-slate-light-day-color-theme.json"
+				"path": "./themes/erdfox-slate-light-soft-color-theme.json"
 			}
 		]
 	}

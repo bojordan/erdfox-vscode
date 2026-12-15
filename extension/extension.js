@@ -19,11 +19,9 @@ const toneDescriptions = {
 /** @type {Record<string, string>} */
 const variantDescriptions = {
 	'': 'Full saturation',
-	Cool: '70% saturation, shifted toward Nordfox',
 	Muted: '35% saturation, shifted toward Nordfox',
-	'Light Mirror': 'Nordfox with its lightness flipped',
-	'Light Dawn': 'Soft and bright, from Dawnfox',
-	'Light Day': 'Crisp and vivid, from Dayfox',
+	Light: 'Crisp, with darker text, from Dayfox',
+	'Light Soft': 'Nordfox with its lightness flipped',
 };
 
 /**
