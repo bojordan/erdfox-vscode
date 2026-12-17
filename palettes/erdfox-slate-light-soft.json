@@ -1,0 +1,61 @@
+{
+	"schema": 1,
+	"id": "slate-light-soft",
+	"name": "Erdfox Slate Light Soft",
+	"type": "light",
+	"background": {
+		"sunken": "#d9dbdf",
+		"base": "#eaedf2",
+		"raised": "#d7d9e0",
+		"overlay": "#c1c5cc"
+	},
+	"border": "#9fa4ad",
+	"foreground": {
+		"strong": "#46474b",
+		"base": "#474747",
+		"muted": "#595b5e",
+		"faint": "#828486"
+	},
+	"selection": {
+		"base": "#c7cad2",
+		"strong": "#a8acb4",
+		"onSunken": "#c1c4cc"
+	},
+	"accent": {
+		"base": "#3f7080",
+		"hover": "#4f8698",
+		"foreground": "#d9dbdf"
+	},
+	"hue": {
+		"red": "#ca6c6b",
+		"orange": "#996831",
+		"yellow": "#474a00",
+		"green": "#435e33",
+		"cyan": "#265d6c",
+		"blue": "#5f688d",
+		"magenta": "#836382",
+		"pink": "#8e5a8d"
+	},
+	"status": {
+		"error": "#ca6c6b",
+		"warning": "#474a00",
+		"info": "#5f688d",
+		"success": "#435e33"
+	},
+	"syntax": {
+		"comment": "#91959f",
+		"keyword": "#836382",
+		"operator": "#265d6c",
+		"function": "#737ca6",
+		"string": "#435e33",
+		"number": "#996831",
+		"constant": "#474a00",
+		"type": "#474a00",
+		"property": "#265d6c",
+		"parameter": "#ab6faa",
+		"variable": "#474747",
+		"builtin": "#ca6c6b",
+		"regexp": "#265d6c",
+		"tag": "#737ca6"
+	}
+}

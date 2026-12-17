@@ -1,0 +1,61 @@
+{
+	"schema": 1,
+	"id": "desert-muted",
+	"name": "Erdfox Desert Muted",
+	"type": "dark",
+	"background": {
+		"sunken": "#282825",
+		"base": "#343431",
+		"raised": "#40403c",
+		"overlay": "#4c4d47"
+	},
+	"border": "#65665e",
+	"foreground": {
+		"strong": "#cdcdc9",
+		"base": "#cecece",
+		"muted": "#b1b1ae",
+		"faint": "#81817f"
+	},
+	"selection": {
+		"base": "#494a44",
+		"strong": "#5e5f58",
+		"onSunken": "#494a44"
+	},
+	"accent": {
+		"base": "#9e9f90",
+		"hover": "#868778",
+		"foreground": "#282825"
+	},
+	"hue": {
+		"red": "#967a7b",
+		"orange": "#a7918a",
+		"yellow": "#d8cebc",
+		"green": "#afb7a8",
+		"cyan": "#a9bab7",
+		"blue": "#91a1a3",
+		"magenta": "#a398a1",
+		"pink": "#a898a7"
+	},
+	"status": {
+		"error": "#967a7b",
+		"warning": "#d8cebc",
+		"info": "#91a1a3",
+		"success": "#afb7a8"
+	},
+	"syntax": {
+		"comment": "#717169",
+		"keyword": "#a398a1",
+		"operator": "#a9bab7",
+		"function": "#79898b",
+		"string": "#afb7a8",
+		"number": "#a7918a",
+		"constant": "#d8cebc",
+		"type": "#d8cebc",
+		"property": "#a9bab7",
+		"parameter": "#907e8f",
+		"variable": "#cecece",
+		"builtin": "#967a7b",
+		"regexp": "#a9bab7",
+		"tag": "#79898b"
+	}
+}

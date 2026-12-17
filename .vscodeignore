@@ -4,6 +4,7 @@ build/**
 src/**
 out/**
 images/screenshots/**
+palettes/**
 .gitignore
 .gitattributes
 *.vsix

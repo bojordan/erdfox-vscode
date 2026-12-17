@@ -1,0 +1,61 @@
+{
+	"schema": 1,
+	"id": "lichen-light-soft",
+	"name": "Erdfox Lichen Light Soft",
+	"type": "light",
+	"background": {
+		"sunken": "#d9dcd8",
+		"base": "#eaede9",
+		"raised": "#d7dad5",
+		"overlay": "#c2c7c0"
+	},
+	"border": "#a0a59d",
+	"foreground": {
+		"strong": "#474845",
+		"base": "#464746",
+		"muted": "#5a5b59",
+		"faint": "#838482"
+	},
+	"selection": {
+		"base": "#c7cbc5",
+		"strong": "#a9ada6",
+		"onSunken": "#c2c7c0"
+	},
+	"accent": {
+		"base": "#5b704c",
+		"hover": "#6e865e",
+		"foreground": "#d9dcd8"
+	},
+	"hue": {
+		"red": "#ca6a73",
+		"orange": "#a4614b",
+		"yellow": "#5c4200",
+		"green": "#475e31",
+		"cyan": "#225f5d",
+		"blue": "#3c717d",
+		"magenta": "#86627f",
+		"pink": "#8e5b8c"
+	},
+	"status": {
+		"error": "#ca6a73",
+		"warning": "#5c4200",
+		"info": "#3c717d",
+		"success": "#475e31"
+	},
+	"syntax": {
+		"comment": "#92978e",
+		"keyword": "#86627f",
+		"operator": "#225f5d",
+		"function": "#4c8793",
+		"string": "#475e31",
+		"number": "#a4614b",
+		"constant": "#5c4200",
+		"type": "#5c4200",
+		"property": "#225f5d",
+		"parameter": "#ac6fa8",
+		"variable": "#464746",
+		"builtin": "#ca6a73",
+		"regexp": "#225f5d",
+		"tag": "#4c8793"
+	}
+}
