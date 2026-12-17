@@ -1,0 +1,61 @@
+{
+	"schema": 1,
+	"id": "lichen-light",
+	"name": "Erdfox Lichen Light",
+	"type": "light",
+	"background": {
+		"sunken": "#dcdeda",
+		"base": "#f1f4ef",
+		"raised": "#d3d6d0",
+		"overlay": "#c4c8c2"
+	},
+	"border": "#abb0a8",
+	"foreground": {
+		"strong": "#323431",
+		"base": "#363636",
+		"muted": "#4d4f4c",
+		"faint": "#5e605e"
+	},
+	"selection": {
+		"base": "#d3d8d1",
+		"strong": "#b7bcb4",
+		"onSunken": "#c4c9c2"
+	},
+	"accent": {
+		"base": "#455937",
+		"hover": "#384d28",
+		"foreground": "#dcdeda"
+	},
+	"hue": {
+		"red": "#923d3e",
+		"orange": "#8b6566",
+		"yellow": "#9c5f37",
+		"green": "#45654e",
+		"cyan": "#47776e",
+		"blue": "#005b75",
+		"magenta": "#684aae",
+		"pink": "#9755a2"
+	},
+	"status": {
+		"error": "#923d3e",
+		"warning": "#9c5f37",
+		"info": "#005b75",
+		"success": "#45654e"
+	},
+	"syntax": {
+		"comment": "#797e75",
+		"keyword": "#684aae",
+		"operator": "#47776e",
+		"function": "#004d64",
+		"string": "#45654e",
+		"number": "#8b6566",
+		"constant": "#9c5f37",
+		"type": "#9c5f37",
+		"property": "#47776e",
+		"parameter": "#80488a",
+		"variable": "#363636",
+		"builtin": "#923d3e",
+		"regexp": "#47776e",
+		"tag": "#004d64"
+	}
+}

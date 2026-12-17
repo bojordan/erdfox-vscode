@@ -1,0 +1,61 @@
+{
+	"schema": 1,
+	"id": "limestone",
+	"name": "Erdfox Limestone",
+	"type": "dark",
+	"background": {
+		"sunken": "#292823",
+		"base": "#35342e",
+		"raised": "#414038",
+		"overlay": "#4e4d43"
+	},
+	"border": "#676659",
+	"foreground": {
+		"strong": "#cecdc7",
+		"base": "#cececd",
+		"muted": "#b1b1ab",
+		"faint": "#82817e"
+	},
+	"selection": {
+		"base": "#4b4a40",
+		"strong": "#605f53",
+		"onSunken": "#4b4a40"
+	},
+	"accent": {
+		"base": "#a59f74",
+		"hover": "#8e8759",
+		"foreground": "#292823"
+	},
+	"hue": {
+		"red": "#b7676e",
+		"orange": "#c28672",
+		"yellow": "#e7cc96",
+		"green": "#a6bd92",
+		"cyan": "#90c1b8",
+		"blue": "#78a7ac",
+		"magenta": "#b190aa",
+		"pink": "#ba8cb8"
+	},
+	"status": {
+		"error": "#b7676e",
+		"warning": "#e7cc96",
+		"info": "#78a7ac",
+		"success": "#a6bd92"
+	},
+	"syntax": {
+		"comment": "#737163",
+		"keyword": "#b190aa",
+		"operator": "#90c1b8",
+		"function": "#5d9094",
+		"string": "#a6bd92",
+		"number": "#c28672",
+		"constant": "#e7cc96",
+		"type": "#e7cc96",
+		"property": "#90c1b8",
+		"parameter": "#a470a0",
+		"variable": "#cececd",
+		"builtin": "#b7676e",
+		"regexp": "#90c1b8",
+		"tag": "#5d9094"
+	}
+}

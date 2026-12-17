@@ -1,0 +1,61 @@
+{
+	"schema": 1,
+	"id": "desert-light-soft",
+	"name": "Erdfox Desert Light Soft",
+	"type": "light",
+	"background": {
+		"sunken": "#e0dad0",
+		"base": "#f3ece0",
+		"raised": "#e1d8ca",
+		"overlay": "#cdc3b2"
+	},
+	"border": "#aea28d",
+	"foreground": {
+		"strong": "#4c483f",
+		"base": "#474746",
+		"muted": "#5f5a53",
+		"faint": "#87837e"
+	},
+	"selection": {
+		"base": "#d3cab8",
+		"strong": "#b6aa96",
+		"onSunken": "#cdc4b2"
+	},
+	"accent": {
+		"base": "#7b6741",
+		"hover": "#927c52",
+		"foreground": "#e0dad0"
+	},
+	"hue": {
+		"red": "#ca6a73",
+		"orange": "#a4614b",
+		"yellow": "#5c4200",
+		"green": "#475e31",
+		"cyan": "#285f53",
+		"blue": "#3b7375",
+		"magenta": "#86627f",
+		"pink": "#8e5b8c"
+	},
+	"status": {
+		"error": "#ca6a73",
+		"warning": "#5c4200",
+		"info": "#3b7375",
+		"success": "#475e31"
+	},
+	"syntax": {
+		"comment": "#a0947e",
+		"keyword": "#86627f",
+		"operator": "#285f53",
+		"function": "#4a888a",
+		"string": "#475e31",
+		"number": "#a4614b",
+		"constant": "#5c4200",
+		"type": "#5c4200",
+		"property": "#285f53",
+		"parameter": "#ac6fa8",
+		"variable": "#474746",
+		"builtin": "#ca6a73",
+		"regexp": "#285f53",
+		"tag": "#4a888a"
+	}
+}
