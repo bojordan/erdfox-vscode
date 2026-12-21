@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- Declare Agents window support so Erdfox's themes and two-step picker are available without an `extensions.supportAgentsWindow` override.
+
 ## 0.5.0
 
 - Export every theme variant's colors by role to `palettes/erdfox-<id>.json` for ports to other apps, including Erdfox for Obsidian.

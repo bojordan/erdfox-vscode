@@ -18,6 +18,8 @@ Erdfox is a family of muted, earthy dark and light themes for VS Code. The dark 
 
 Then pick a theme with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`), or run **Erdfox: Choose Color Theme...** from the Command Palette to pick an earth tone first and then one of its dark and light variants. Both preview the highlighted theme as you move through the list.
 
+Erdfox also supports VS Code's Agents window, including the two-step theme picker. No `extensions.supportAgentsWindow` override is needed.
+
 ## Dark themes
 
 Sage and Desert each come in two strengths. **Muted** shifts the tone back toward Nordfox and lowers its saturation. **Lichen** and **Limestone** are grayer takes on Sage and Desert that match the light themes of the same name. **Slate** is a cool charcoal with its own muted syntax palette. Contrast is identical across all seven.
