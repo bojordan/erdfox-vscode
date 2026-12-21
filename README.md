@@ -90,6 +90,10 @@ Syntax colors work the same way with `editor.tokenColorCustomizations`. Run **De
 }
 ```
 
+## Other apps
+
+Each variant's colors are also written by role to `palettes/erdfox-<id>.json` for ports to other apps, such as [Erdfox for Obsidian](https://github.com/bojordan/erdfox-obsidian). [CONTRIBUTING.md](CONTRIBUTING.md#palettes-for-other-apps) describes the format.
+
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).

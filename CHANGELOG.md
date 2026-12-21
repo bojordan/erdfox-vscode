@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Export every theme variant's colors by role to `palettes/erdfox-<id>.json` for ports to other apps, including Erdfox for Obsidian.
+- Document the palette format and verify generated palettes alongside themes when publishing.
+
 ## 0.4.0
 
 - Light themes come in two styles instead of three: **Light Day** is renamed **Light**, **Light Mirror** is renamed **Light Soft**, and the Light Dawn themes are removed. Their colors are unchanged. If you used a renamed theme, select it again under its new name.

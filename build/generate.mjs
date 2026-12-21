@@ -5,7 +5,8 @@
  * Dark variants come from Nordfox. Every color keeps its exact OKLCH lightness, so each
  * variant has the same contrast as Nordfox. Only hue and chroma are shifted toward the
  * variant's earth tone. Light variants get the same hue treatment on a light base: either
- * Nordfox with its lightness mirrored, or one of Nightfox's own light themes.
+ * Nordfox with its lightness mirrored, or one of Nightfox's own light themes. Each variant
+ * also gets an app-independent palette of its colors by role in `palettes/`.
  * Run with `npm run build`; pass `--verbose` to print the mapping.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -387,15 +388,111 @@ function buildTheme(base, roles, variant) {
 	};
 }
 
+/**
+ * The app-independent palette written for each variant to `palettes/`, for ports to other
+ * apps. Each role is read from the generated theme, so it is exactly the color VS Code shows.
+ * A source is `colors:<key>`, `semantic:<token>` or `token:<scope>` (the first token color
+ * rule listing that scope), with Nordfox's color under it. The build fails if Nordfox has a
+ * different color there, so a role can't silently move. Comments give the Nightfox role.
+ * @type {[path: string, source: string, nordfox: string][]}
+ */
+const paletteRoles = [
+	['background.sunken', 'colors:sideBar.background', '#232831'], // bg0: side bar, title and status bars
+	['background.base', 'colors:editor.background', '#2e3440'], // bg1: editor
+	['background.raised', 'colors:dropdown.background', '#39404f'], // bg2: inputs, menus
+	['background.overlay', 'colors:button.secondaryBackground', '#444c5e'], // bg3: hover
+	['border', 'colors:textBlockQuote.border', '#5a657d'], // bg4
+	['foreground.strong', 'colors:list.activeSelectionForeground', '#c7cdd9'], // fg0
+	['foreground.base', 'colors:editor.foreground', '#cdcecf'], // fg1
+	['foreground.muted', 'colors:foreground', '#abb1bb'], // fg2
+	['foreground.faint', 'colors:descriptionForeground', '#7e8188'], // fg3
+	['selection.base', 'colors:editor.inactiveSelectionBackground', '#3e4a5b'], // sel0
+	['selection.strong', 'colors:editor.selectionBackground', '#4f6074'], // sel1
+	// sel0 on the side bar; light themes set it apart from the side bar instead of the editor.
+	['selection.onSunken', 'colors:list.activeSelectionBackground', '#3e4a5b'],
+	['accent.base', 'colors:button.background', '#81a1c1'],
+	['accent.hover', 'colors:button.hoverBackground', '#668aab'],
+	['accent.foreground', 'colors:button.foreground', '#232831'],
+	['hue.red', 'colors:terminal.ansiRed', '#bf616a'],
+	['hue.orange', 'colors:charts.orange', '#c9826b'],
+	['hue.yellow', 'colors:terminal.ansiYellow', '#ebcb8b'],
+	['hue.green', 'colors:terminal.ansiGreen', '#a3be8c'],
+	['hue.cyan', 'colors:terminal.ansiCyan', '#88c0d0'],
+	['hue.blue', 'colors:terminal.ansiBlue', '#81a1c1'],
+	['hue.magenta', 'colors:terminal.ansiMagenta', '#b48ead'],
+	['hue.pink', 'colors:gitDecoration.stageDeletedResourceForeground', '#bf88bc'],
+	['status.error', 'colors:editorError.foreground', '#bf616a'],
+	['status.warning', 'colors:editorWarning.foreground', '#ebcb8b'],
+	['status.info', 'colors:editorInfo.foreground', '#81a1c1'],
+	['status.success', 'colors:testing.iconPassed', '#a3be8c'],
+	['syntax.comment', 'semantic:comment', '#60728a'],
+	['syntax.keyword', 'semantic:keyword', '#b48ead'],
+	['syntax.operator', 'semantic:operator', '#88c0d0'],
+	['syntax.function', 'semantic:function', '#668aab'],
+	['syntax.string', 'semantic:string', '#a3be8c'],
+	['syntax.number', 'semantic:number', '#c9826b'],
+	['syntax.constant', 'semantic:variable.constant', '#ebcb8b'],
+	['syntax.type', 'semantic:type', '#ebcb8b'],
+	['syntax.property', 'semantic:property', '#88c0d0'],
+	['syntax.parameter', 'semantic:parameter', '#a96ca5'],
+	['syntax.variable', 'semantic:variable', '#cdcecf'],
+	['syntax.builtin', 'semantic:variable.defaultLibrary', '#bf616a'],
+	['syntax.regexp', 'semantic:regexp', '#88c0d0'],
+	['syntax.tag', 'token:entity.name.tag', '#668aab'],
+];
+
+/**
+ * Reads one palette source from a theme.
+ * @param {any} theme @param {string} source @returns {string | undefined}
+ */
+function readSource(theme, source) {
+	const [kind, key] = source.split(/:(.*)/);
+	if (kind === 'colors') {
+		return theme.colors[key];
+	}
+	if (kind === 'semantic') {
+		const value = theme.semanticTokenColors[key];
+		return typeof value === 'string' ? value : value?.foreground;
+	}
+	return theme.tokenColors.find((/** @type {any} */ rule) => [rule.scope].flat().includes(key))?.settings.foreground;
+}
+
+/**
+ * @param {any} theme the generated theme @param {any} roles Nordfox @param {Variant} variant
+ */
+function buildPalette(theme, roles, variant) {
+	/** @type {Record<string, any>} */
+	const palette = { schema: 1, id: variant.id, name: variant.label, type: theme.type };
+	for (const [path, source, nordfox] of paletteRoles) {
+		if (readSource(roles, source)?.toLowerCase() !== nordfox) {
+			throw new Error(`${variant.id}: Nordfox's ${source} is not ${nordfox}, so ${path} no longer reads the right role`);
+		}
+		const value = readSource(theme, source)?.toLowerCase();
+		if (!value || !/^#[0-9a-f]{6}$/.test(value)) {
+			throw new Error(`${variant.id}: ${path} (${source}) is ${value}, not an opaque #rrggbb color`);
+		}
+		const [group, name] = path.split('.');
+		if (name) {
+			(palette[group] ??= {})[name] = value;
+		} else {
+			palette[group] = value;
+		}
+	}
+	return palette;
+}
+
 const read = (/** @type {string} */ file) => JSON.parse(readFileSync(new URL(file, root), 'utf8'));
 const roles = read(bases.nordfox.file);
 mkdirSync(new URL('themes/', root), { recursive: true });
+mkdirSync(new URL('palettes/', root), { recursive: true });
 
 for (const variant of variants) {
 	const { theme, mapping } = buildTheme(read(bases[variant.base ?? 'nordfox'].file), roles, variant);
 	const file = `themes/erdfox-${variant.id}-color-theme.json`;
 	writeFileSync(new URL(file, root), JSON.stringify(theme, null, '\t') + '\n');
-	console.log(`${variant.label}: wrote ${file} (${mapping.size} colors mapped)`);
+	const paletteFile = `palettes/erdfox-${variant.id}.json`;
+	writeFileSync(new URL(paletteFile, root), JSON.stringify(buildPalette(theme, roles, variant), null, '\t') + '\n');
+	console.log(`${variant.label}: wrote ${file} (${mapping.size} colors mapped) and ${paletteFile}`);
 	if (verbose) {
 		for (const [from, to] of [...mapping].sort()) {
 			console.log(`  ${from.padEnd(20)} -> ${to}`);

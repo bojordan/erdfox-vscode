@@ -40,11 +40,11 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: npm version "$VERSION" --no-git-tag-version --allow-same-version
 
-      - name: Verify generated themes are up to date
+      - name: Verify generated themes and palettes are up to date
         run: |
           npm run build
-          if ! git diff --exit-code -- themes/; then
-            echo "::error::themes/ is out of date. Run 'npm run build' and commit the result."
+          if ! git diff --exit-code -- themes/ palettes/; then
+            echo "::error::themes/ or palettes/ is out of date. Run 'npm run build' and commit the result."
             exit 1
           fi
 

@@ -1,0 +1,61 @@
+{
+	"schema": 1,
+	"id": "sage-muted",
+	"name": "Erdfox Sage Muted",
+	"type": "dark",
+	"background": {
+		"sunken": "#262828",
+		"base": "#323534",
+		"raised": "#3d4140",
+		"overlay": "#494d4c"
+	},
+	"border": "#616766",
+	"foreground": {
+		"strong": "#cacdcd",
+		"base": "#cecece",
+		"muted": "#afb1b1",
+		"faint": "#808181"
+	},
+	"selection": {
+		"base": "#464a49",
+		"strong": "#5a605f",
+		"onSunken": "#464a49"
+	},
+	"accent": {
+		"base": "#90a29f",
+		"hover": "#778b87",
+		"foreground": "#262828"
+	},
+	"hue": {
+		"red": "#967a7b",
+		"orange": "#a7918a",
+		"yellow": "#d8cebc",
+		"green": "#afb7a8",
+		"cyan": "#a9b9bc",
+		"blue": "#93a0a6",
+		"magenta": "#a398a1",
+		"pink": "#a898a7"
+	},
+	"status": {
+		"error": "#967a7b",
+		"warning": "#d8cebc",
+		"info": "#93a0a6",
+		"success": "#afb7a8"
+	},
+	"syntax": {
+		"comment": "#6c7271",
+		"keyword": "#a398a1",
+		"operator": "#a9b9bc",
+		"function": "#7b888f",
+		"string": "#afb7a8",
+		"number": "#a7918a",
+		"constant": "#d8cebc",
+		"type": "#d8cebc",
+		"property": "#a9b9bc",
+		"parameter": "#907e8f",
+		"variable": "#cecece",
+		"builtin": "#967a7b",
+		"regexp": "#a9b9bc",
+		"tag": "#7b888f"
+	}
+}

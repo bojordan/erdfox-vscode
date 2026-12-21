@@ -1,0 +1,61 @@
+{
+	"schema": 1,
+	"id": "limestone-light-soft",
+	"name": "Erdfox Limestone Light Soft",
+	"type": "light",
+	"background": {
+		"sunken": "#dbdbd4",
+		"base": "#eeede4",
+		"raised": "#dbd9d0",
+		"overlay": "#c6c4b9"
+	},
+	"border": "#a5a496",
+	"foreground": {
+		"strong": "#484843",
+		"base": "#474746",
+		"muted": "#5c5b57",
+		"faint": "#848480"
+	},
+	"selection": {
+		"base": "#cccbc0",
+		"strong": "#aeac9f",
+		"onSunken": "#c6c5b9"
+	},
+	"accent": {
+		"base": "#716b42",
+		"hover": "#868052",
+		"foreground": "#dbdbd4"
+	},
+	"hue": {
+		"red": "#ca6a73",
+		"orange": "#a4614b",
+		"yellow": "#5c4200",
+		"green": "#475e31",
+		"cyan": "#255f57",
+		"blue": "#3a7177",
+		"magenta": "#86627f",
+		"pink": "#8e5b8c"
+	},
+	"status": {
+		"error": "#ca6a73",
+		"warning": "#5c4200",
+		"info": "#3a7177",
+		"success": "#475e31"
+	},
+	"syntax": {
+		"comment": "#979687",
+		"keyword": "#86627f",
+		"operator": "#255f57",
+		"function": "#4a888d",
+		"string": "#475e31",
+		"number": "#a4614b",
+		"constant": "#5c4200",
+		"type": "#5c4200",
+		"property": "#255f57",
+		"parameter": "#ac6fa8",
+		"variable": "#474746",
+		"builtin": "#ca6a73",
+		"regexp": "#255f57",
+		"tag": "#4a888d"
+	}
+}
